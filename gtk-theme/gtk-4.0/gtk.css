@@ -1,0 +1,184 @@
+/* ============================================================
+   IMPERATOR GTK4 — CRT Amber / House Corrino aesthetic
+   Same strategy as GTK3: redefine Breeze tokens, then import structure.
+   Additionally defines libadwaita named colors for GNOME apps.
+   ============================================================ */
+
+/* ---- Redefine Breeze tokens ---- */
+@define-color theme_fg_color_breeze #D4A843;
+@define-color theme_text_color_breeze #D4A843;
+@define-color theme_bg_color_breeze #0E0C08;
+@define-color theme_base_color_breeze #141008;
+@define-color content_view_bg_breeze #141008;
+@define-color theme_selected_bg_color_breeze #1E1808;
+@define-color theme_selected_fg_color_breeze #FFD700;
+@define-color theme_hovering_selected_bg_color_breeze #FFD700;
+@define-color theme_view_active_decoration_color_breeze #FFD700;
+@define-color theme_view_hover_decoration_color_breeze #C8960C;
+@define-color theme_unfocused_fg_color_breeze #8A7040;
+@define-color theme_unfocused_text_color_breeze #8A7040;
+@define-color theme_unfocused_bg_color_breeze #0E0C08;
+@define-color theme_unfocused_base_color_breeze #141008;
+@define-color theme_unfocused_view_bg_color_breeze #141008;
+@define-color theme_unfocused_view_text_color_breeze #8A7040;
+@define-color theme_unfocused_selected_bg_color_breeze #1A1408;
+@define-color theme_unfocused_selected_bg_color_alt_breeze #1A1408;
+@define-color theme_unfocused_selected_fg_color_breeze #C8960C;
+@define-color theme_button_background_normal_breeze #141008;
+@define-color theme_button_background_backdrop_breeze #141008;
+@define-color theme_button_background_insensitive_breeze #0E0C08;
+@define-color theme_button_background_backdrop_insensitive_breeze #0E0C08;
+@define-color theme_button_foreground_normal_breeze #D4A843;
+@define-color theme_button_foreground_backdrop_breeze #8A7040;
+@define-color theme_button_foreground_active_breeze #FFD700;
+@define-color theme_button_foreground_active_backdrop_breeze #C8960C;
+@define-color theme_button_foreground_insensitive_breeze #5E4E28;
+@define-color theme_button_foreground_active_insensitive_breeze #5E4E28;
+@define-color theme_button_foreground_backdrop_insensitive_breeze #5E4E28;
+@define-color theme_button_foreground_active_backdrop_insensitive_breeze #5E4E28;
+@define-color theme_button_decoration_hover_breeze #C8960C;
+@define-color theme_button_decoration_focus_breeze #FFD700;
+@define-color theme_button_decoration_hover_backdrop_breeze #A07820;
+@define-color theme_button_decoration_focus_backdrop_breeze #C8960C;
+@define-color theme_button_decoration_hover_insensitive_breeze #3A2E10;
+@define-color theme_button_decoration_focus_insensitive_breeze #3A2E10;
+@define-color theme_button_decoration_hover_backdrop_insensitive_breeze #3A2E10;
+@define-color theme_button_decoration_focus_backdrop_insensitive_breeze #3A2E10;
+@define-color theme_header_background_breeze #141008;
+@define-color theme_header_background_light_breeze #141008;
+@define-color theme_header_background_backdrop_breeze #0E0C08;
+@define-color theme_header_foreground_breeze #C8960C;
+@define-color theme_header_foreground_backdrop_breeze #8A7040;
+@define-color theme_header_foreground_insensitive_breeze #5E4E28;
+@define-color theme_header_foreground_insensitive_backdrop_breeze #5E4E28;
+@define-color theme_titlebar_background_breeze #141008;
+@define-color theme_titlebar_background_light_breeze #141008;
+@define-color theme_titlebar_background_backdrop_breeze #0E0C08;
+@define-color theme_titlebar_foreground_breeze #C8960C;
+@define-color theme_titlebar_foreground_backdrop_breeze #8A7040;
+@define-color theme_titlebar_foreground_insensitive_breeze #5E4E28;
+@define-color theme_titlebar_foreground_insensitive_backdrop_breeze #5E4E28;
+@define-color insensitive_bg_color_breeze #0E0C08;
+@define-color insensitive_base_color_breeze #0E0C08;
+@define-color insensitive_fg_color_breeze #5E4E28;
+@define-color insensitive_base_fg_color_breeze #5E4E28;
+@define-color insensitive_selected_bg_color_breeze #1A1408;
+@define-color insensitive_selected_fg_color_breeze #766035;
+@define-color insensitive_borders_breeze #1E1608;
+@define-color insensitive_unfocused_bg_color_breeze #0E0C08;
+@define-color insensitive_unfocused_fg_color_breeze #5E4E28;
+@define-color insensitive_unfocused_selected_bg_color_breeze #1A1408;
+@define-color insensitive_unfocused_selected_fg_color_breeze #766035;
+@define-color borders_breeze #2A2010;
+@define-color unfocused_borders_breeze #2A2010;
+@define-color unfocused_insensitive_borders_breeze #1E1608;
+@define-color error_color_breeze #FF6B2B;
+@define-color error_color_backdrop_breeze #CC4B18;
+@define-color error_color_insensitive_breeze #5E2010;
+@define-color error_color_insensitive_backdrop_breeze #5E2010;
+@define-color warning_color_breeze #C8960C;
+@define-color warning_color_backdrop_breeze #A07820;
+@define-color warning_color_insensitive_breeze #3A2E10;
+@define-color warning_color_insensitive_backdrop_breeze #3A2E10;
+@define-color success_color_breeze #8DB87A;
+@define-color success_color_backdrop_breeze #6A9059;
+@define-color success_color_insensitive_breeze #2A4820;
+@define-color success_color_insensitive_backdrop_breeze #2A4820;
+@define-color link_color_breeze #5B8DA8;
+@define-color link_visited_color_breeze #9870A0;
+@define-color tooltip_background_breeze #1A1408;
+@define-color tooltip_border_breeze #C8960C;
+@define-color tooltip_text_breeze #D4A843;
+
+/* ---- libadwaita named colors (GNOME 42+ apps) ---- */
+/* These are read by libadwaita regardless of gtk-theme-name */
+@define-color accent_color #C8960C;
+@define-color accent_bg_color #1E1808;
+@define-color accent_fg_color #FFD700;
+
+@define-color destructive_color #FF6B2B;
+@define-color destructive_bg_color #3A1008;
+@define-color destructive_fg_color #FF6B2B;
+
+@define-color success_color #8DB87A;
+@define-color success_bg_color #162010;
+@define-color success_fg_color #8DB87A;
+
+@define-color warning_color #C8960C;
+@define-color warning_bg_color #1E1408;
+@define-color warning_fg_color #FFD700;
+
+@define-color error_color #FF6B2B;
+@define-color error_bg_color #3A1008;
+@define-color error_fg_color #FF6B2B;
+
+@define-color window_bg_color #0E0C08;
+@define-color window_fg_color #D4A843;
+
+@define-color view_bg_color #141008;
+@define-color view_fg_color #D4A843;
+
+@define-color headerbar_bg_color #141008;
+@define-color headerbar_fg_color #C8960C;
+@define-color headerbar_border_color #2A2010;
+@define-color headerbar_backdrop_color #0E0C08;
+@define-color headerbar_shade_color rgba(0,0,0,0.25);
+
+@define-color card_bg_color #1A1408;
+@define-color card_fg_color #D4A843;
+@define-color card_shade_color rgba(0,0,0,0.12);
+
+@define-color dialog_bg_color #141008;
+@define-color dialog_fg_color #D4A843;
+
+@define-color popover_bg_color #1A1408;
+@define-color popover_fg_color #D4A843;
+@define-color popover_shade_color rgba(0,0,0,0.12);
+
+@define-color sidebar_bg_color #141008;
+@define-color sidebar_fg_color #D4A843;
+@define-color sidebar_backdrop_color #0E0C08;
+@define-color sidebar_shade_color rgba(0,0,0,0.12);
+
+@define-color secondary_sidebar_bg_color #1A1408;
+@define-color secondary_sidebar_fg_color #D4A843;
+@define-color secondary_sidebar_backdrop_color #141008;
+@define-color secondary_sidebar_shade_color rgba(0,0,0,0.12);
+
+@define-color thumbnail_bg_color #1A1408;
+@define-color thumbnail_fg_color #D4A843;
+
+@define-color shade_color rgba(0,0,0,0.25);
+@define-color scrollbar_outline_color rgba(14,12,8,0.6);
+
+/* ---- Import Breeze-Dark GTK4 widget structure ---- */
+@import url("/usr/share/themes/Breeze-Dark/gtk-4.0/gtk.css");
+
+/* ---- Post-import: hard-coded values Breeze doesn't expose as variables ---- */
+
+tooltip {
+    background-color: #1A1408;
+    color: #D4A843;
+    border: 1px solid #C8960C;
+    border-radius: 0;
+}
+
+scrollbar {
+    background-color: #141008;
+}
+
+scrollbar slider {
+    background-color: #A07820;
+    border-radius: 4px;
+    min-width: 6px;
+    min-height: 6px;
+}
+
+scrollbar slider:hover { background-color: #C8960C; }
+scrollbar slider:active { background-color: #FFD700; }
+scrollbar button { opacity: 0; min-width: 0; min-height: 0; padding: 0; }
+
+progressbar trough { background-color: #141008; border-color: #2A2010; }
+progressbar progress { background-image: linear-gradient(to right, #A07820, #FFD700); }
+
+textview text selection { background-color: #1E1808; color: #FFD700; }

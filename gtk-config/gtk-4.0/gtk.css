@@ -1,0 +1,18 @@
+@import 'colors.css';
+
+/* anyrun: override selection color del tema Imperator/Breeze-Dark
+   Los IDs #main y #match son exclusivos de anyrun — no afecta otras apps */
+list#main row#match:selected,
+list#main row#match:focus,
+list#main row#match:hover:selected,
+list#main row#match:focus:selected,
+list#main row#match:active:selected {
+  background-color: rgba(212, 190, 152, 0.18);
+  color: rgba(242, 222, 182, 1.0);
+}
+
+list#main row#match:selected #match-title,
+list#main row#match:hover:selected #match-title,
+list#main row#match:focus #match-title {
+  color: rgba(242, 222, 182, 1.0);
+}

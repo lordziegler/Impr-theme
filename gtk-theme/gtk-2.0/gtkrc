@@ -1,0 +1,114 @@
+# IMPERATOR GTK2 — CRT Amber / House Corrino aesthetic
+
+gtk-color-scheme = "bg_color:#0E0C08\nfg_color:#D4A843\nbase_color:#141008\ntext_color:#D4A843\nselected_bg_color:#1E1808\nselected_fg_color:#FFD700\ntooltip_bg_color:#1A1408\ntooltip_fg_color:#D4A843"
+
+style "imperator-default" {
+    GtkWidget::focus-line-width = 1
+    GtkWidget::focus-padding    = 1
+    GtkButton::default-border   = {0, 0, 0, 0}
+
+    bg[NORMAL]      = "#0E0C08"
+    bg[PRELIGHT]    = "#241C0C"
+    bg[ACTIVE]      = "#1E1808"
+    bg[SELECTED]    = "#1E1808"
+    bg[INSENSITIVE] = "#0E0C08"
+
+    fg[NORMAL]      = "#D4A843"
+    fg[PRELIGHT]    = "#F0B030"
+    fg[ACTIVE]      = "#FFD700"
+    fg[SELECTED]    = "#FFD700"
+    fg[INSENSITIVE] = "#5E4E28"
+
+    base[NORMAL]      = "#141008"
+    base[PRELIGHT]    = "#1A1408"
+    base[ACTIVE]      = "#1E1808"
+    base[SELECTED]    = "#1E1808"
+    base[INSENSITIVE] = "#0E0C08"
+
+    text[NORMAL]      = "#D4A843"
+    text[PRELIGHT]    = "#F0B030"
+    text[ACTIVE]      = "#FFD700"
+    text[SELECTED]    = "#FFD700"
+    text[INSENSITIVE] = "#5E4E28"
+}
+
+style "imperator-tooltip" {
+    bg[NORMAL]   = "#1A1408"
+    fg[NORMAL]   = "#D4A843"
+    bg[SELECTED] = "#1A1408"
+    fg[SELECTED] = "#D4A843"
+}
+
+style "imperator-menu" {
+    bg[NORMAL]   = "#141008"
+    fg[NORMAL]   = "#D4A843"
+    bg[PRELIGHT] = "#241C0C"
+    fg[PRELIGHT] = "#F0B030"
+    bg[SELECTED] = "#1E1808"
+    fg[SELECTED] = "#FFD700"
+    text[NORMAL] = "#D4A843"
+}
+
+style "imperator-menubar" {
+    bg[NORMAL]   = "#141008"
+    fg[NORMAL]   = "#D4A843"
+    bg[PRELIGHT] = "#241C0C"
+    fg[PRELIGHT] = "#F0B030"
+}
+
+style "imperator-button" {
+    bg[NORMAL]      = "#141008"
+    bg[PRELIGHT]    = "#241C0C"
+    bg[ACTIVE]      = "#1E1808"
+    bg[INSENSITIVE] = "#0E0C08"
+    fg[NORMAL]      = "#D4A843"
+    fg[PRELIGHT]    = "#F0B030"
+    fg[ACTIVE]      = "#FFD700"
+    fg[INSENSITIVE] = "#5E4E28"
+}
+
+style "imperator-entry" {
+    bg[NORMAL]      = "#141008"
+    bg[INSENSITIVE] = "#0E0C08"
+    base[NORMAL]    = "#141008"
+    base[ACTIVE]    = "#1E1808"
+    base[SELECTED]  = "#1E1808"
+    base[INSENSITIVE] = "#0E0C08"
+    text[NORMAL]    = "#D4A843"
+    text[ACTIVE]    = "#FFD700"
+    text[SELECTED]  = "#FFD700"
+    text[INSENSITIVE] = "#5E4E28"
+    fg[NORMAL]      = "#D4A843"
+}
+
+style "imperator-treeview" {
+    base[NORMAL]   = "#0E0C08"
+    base[ACTIVE]   = "#1E1808"
+    base[SELECTED] = "#1E1808"
+    base[PRELIGHT] = "#241C0C"
+    text[NORMAL]   = "#D4A843"
+    text[ACTIVE]   = "#FFD700"
+    text[SELECTED] = "#FFD700"
+    text[PRELIGHT] = "#F0B030"
+}
+
+style "imperator-header" {
+    bg[NORMAL]   = "#141008"
+    bg[ACTIVE]   = "#1E1808"
+    bg[PRELIGHT] = "#241C0C"
+    fg[NORMAL]   = "#B8860B"
+    fg[ACTIVE]   = "#FFD700"
+    fg[PRELIGHT] = "#F0B030"
+}
+
+widget_class "*"              style "imperator-default"
+widget       "gtk-tooltip*"  style "imperator-tooltip"
+widget_class "*GtkMenu*"     style "imperator-menu"
+widget_class "*GtkMenuBar*"  style "imperator-menubar"
+widget_class "*GtkButton*"   style "imperator-button"
+widget_class "*GtkEntry*"    style "imperator-entry"
+widget_class "*GtkTextView*" style "imperator-entry"
+widget_class "*GtkTreeView*" style "imperator-treeview"
+widget_class "*GtkListView*" style "imperator-treeview"
+widget_class "*Header*"      style "imperator-header"
+widget_class "*Column*"      style "imperator-header"

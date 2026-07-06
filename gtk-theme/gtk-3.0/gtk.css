@@ -1,0 +1,234 @@
+/* ============================================================
+   IMPERATOR GTK3 — CRT Amber / House Corrino aesthetic
+   Strategy: redefine all Breeze color tokens before importing
+   Breeze-Dark widget structure, so every rule inherits our palette
+   ============================================================ */
+
+/* ---- Core text / foreground ---- */
+@define-color theme_fg_color_breeze #D4A843;
+@define-color theme_text_color_breeze #D4A843;
+@define-color theme_unfocused_fg_color_breeze #8A7040;
+@define-color theme_unfocused_text_color_breeze #8A7040;
+@define-color theme_unfocused_view_text_color_breeze #8A7040;
+
+/* ---- Backgrounds ---- */
+@define-color theme_bg_color_breeze #0E0C08;
+@define-color theme_base_color_breeze #141008;
+@define-color content_view_bg_breeze #141008;
+@define-color theme_unfocused_bg_color_breeze #0E0C08;
+@define-color theme_unfocused_base_color_breeze #141008;
+@define-color theme_unfocused_view_bg_color_breeze #141008;
+
+/* ---- Selection ---- */
+@define-color theme_selected_bg_color_breeze #1E1808;
+@define-color theme_selected_fg_color_breeze #FFD700;
+@define-color theme_hovering_selected_bg_color_breeze #FFD700;
+@define-color theme_view_active_decoration_color_breeze #FFD700;
+@define-color theme_view_hover_decoration_color_breeze #C8960C;
+@define-color theme_unfocused_selected_bg_color_breeze #1A1408;
+@define-color theme_unfocused_selected_bg_color_alt_breeze #1A1408;
+@define-color theme_unfocused_selected_fg_color_breeze #C8960C;
+
+/* ---- Buttons ---- */
+@define-color theme_button_background_normal_breeze #141008;
+@define-color theme_button_background_backdrop_breeze #141008;
+@define-color theme_button_background_insensitive_breeze #0E0C08;
+@define-color theme_button_background_backdrop_insensitive_breeze #0E0C08;
+@define-color theme_button_foreground_normal_breeze #D4A843;
+@define-color theme_button_foreground_backdrop_breeze #8A7040;
+@define-color theme_button_foreground_active_breeze #FFD700;
+@define-color theme_button_foreground_active_backdrop_breeze #C8960C;
+@define-color theme_button_foreground_insensitive_breeze #5E4E28;
+@define-color theme_button_foreground_active_insensitive_breeze #5E4E28;
+@define-color theme_button_foreground_backdrop_insensitive_breeze #5E4E28;
+@define-color theme_button_foreground_active_backdrop_insensitive_breeze #5E4E28;
+@define-color theme_button_decoration_hover_breeze #C8960C;
+@define-color theme_button_decoration_hover_backdrop_breeze #A07820;
+@define-color theme_button_decoration_hover_insensitive_breeze #3A2E10;
+@define-color theme_button_decoration_hover_backdrop_insensitive_breeze #3A2E10;
+@define-color theme_button_decoration_focus_breeze #FFD700;
+@define-color theme_button_decoration_focus_backdrop_breeze #C8960C;
+@define-color theme_button_decoration_focus_insensitive_breeze #3A2E10;
+@define-color theme_button_decoration_focus_backdrop_insensitive_breeze #3A2E10;
+
+/* ---- Headerbar / Titlebar ---- */
+@define-color theme_header_background_breeze #141008;
+@define-color theme_header_background_light_breeze #141008;
+@define-color theme_header_background_backdrop_breeze #0E0C08;
+@define-color theme_header_foreground_breeze #C8960C;
+@define-color theme_header_foreground_backdrop_breeze #8A7040;
+@define-color theme_header_foreground_insensitive_breeze #5E4E28;
+@define-color theme_header_foreground_insensitive_backdrop_breeze #5E4E28;
+@define-color theme_titlebar_background_breeze #141008;
+@define-color theme_titlebar_background_light_breeze #141008;
+@define-color theme_titlebar_background_backdrop_breeze #0E0C08;
+@define-color theme_titlebar_foreground_breeze #C8960C;
+@define-color theme_titlebar_foreground_backdrop_breeze #8A7040;
+@define-color theme_titlebar_foreground_insensitive_breeze #5E4E28;
+@define-color theme_titlebar_foreground_insensitive_backdrop_breeze #5E4E28;
+
+/* ---- Disabled / insensitive ---- */
+@define-color insensitive_bg_color_breeze #0E0C08;
+@define-color insensitive_base_color_breeze #0E0C08;
+@define-color insensitive_fg_color_breeze #5E4E28;
+@define-color insensitive_base_fg_color_breeze #5E4E28;
+@define-color insensitive_selected_bg_color_breeze #1A1408;
+@define-color insensitive_selected_fg_color_breeze #766035;
+@define-color insensitive_borders_breeze #1E1608;
+@define-color insensitive_unfocused_bg_color_breeze #0E0C08;
+@define-color insensitive_unfocused_fg_color_breeze #5E4E28;
+@define-color insensitive_unfocused_selected_bg_color_breeze #1A1408;
+@define-color insensitive_unfocused_selected_fg_color_breeze #766035;
+
+/* ---- Borders ---- */
+@define-color borders_breeze #2A2010;
+@define-color unfocused_borders_breeze #2A2010;
+@define-color unfocused_insensitive_borders_breeze #1E1608;
+
+/* ---- Semantic states ---- */
+@define-color error_color_breeze #FF6B2B;
+@define-color error_color_backdrop_breeze #CC4B18;
+@define-color error_color_insensitive_breeze #5E2010;
+@define-color error_color_insensitive_backdrop_breeze #5E2010;
+@define-color warning_color_breeze #C8960C;
+@define-color warning_color_backdrop_breeze #A07820;
+@define-color warning_color_insensitive_breeze #3A2E10;
+@define-color warning_color_insensitive_backdrop_breeze #3A2E10;
+@define-color success_color_breeze #8DB87A;
+@define-color success_color_backdrop_breeze #6A9059;
+@define-color success_color_insensitive_breeze #2A4820;
+@define-color success_color_insensitive_backdrop_breeze #2A4820;
+
+/* ---- Links ---- */
+@define-color link_color_breeze #5B8DA8;
+@define-color link_visited_color_breeze #9870A0;
+
+/* ---- Tooltips ---- */
+@define-color tooltip_background_breeze #1A1408;
+@define-color tooltip_border_breeze #C8960C;
+@define-color tooltip_text_breeze #D4A843;
+
+/* ---- Import Breeze-Dark widget structure ---- */
+@import url("/usr/share/themes/Breeze-Dark/gtk-3.0/gtk.css");
+
+/* ---- Post-import overrides: things Breeze hard-codes instead of using variables ---- */
+
+tooltip {
+    background-color: #1A1408;
+    color: #D4A843;
+    border: 1px solid #C8960C;
+    border-radius: 0;
+    padding: 4px 8px;
+}
+
+tooltip * {
+    background-color: transparent;
+    color: #D4A843;
+}
+
+scrollbar {
+    background-color: #141008;
+    border: none;
+    transition: none;
+}
+
+scrollbar slider {
+    background-color: #A07820;
+    border: none;
+    border-radius: 4px;
+    min-width: 6px;
+    min-height: 6px;
+    margin: 1px;
+}
+
+scrollbar slider:hover {
+    background-color: #C8960C;
+}
+
+scrollbar slider:active {
+    background-color: #FFD700;
+}
+
+scrollbar button {
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    opacity: 0;
+}
+
+/* Entries — focus ring in amber */
+entry:focus,
+entry selection:focus {
+    border-color: #FFD700;
+}
+
+/* Progressbar chunk */
+progressbar trough,
+levelbar trough {
+    background-color: #141008;
+    border-color: #2A2010;
+}
+
+progressbar progress,
+levelbar block.filled {
+    background-image: linear-gradient(to right, #A07820, #FFD700);
+    border-color: #C8960C;
+}
+
+/* Notebook tabs */
+notebook > header > tabs > tab:checked {
+    border-color: #C8960C;
+    border-top-color: #C8960C;
+}
+
+/* Selection color in textview */
+textview text selection {
+    background-color: #1E1808;
+    color: #FFD700;
+}
+
+/* Switch track/slider */
+switch {
+    background-color: #141008;
+    border-color: #2A2010;
+}
+
+switch:checked {
+    background-color: #1E1808;
+    border-color: #FFD700;
+    color: #FFD700;
+}
+
+switch slider {
+    background-color: #A07820;
+}
+
+switch:checked slider {
+    background-color: #FFD700;
+}
+
+/* Scale */
+scale trough {
+    background-color: #141008;
+    border-color: #2A2010;
+}
+
+scale trough highlight {
+    background-color: #A07820;
+    border-color: #C8960C;
+}
+
+scale slider {
+    background-color: #A07820;
+    border-color: #C8960C;
+}
+
+scale slider:hover {
+    background-color: #C8960C;
+    border-color: #FFD700;
+}
+
+scale slider:active {
+    background-color: #FFD700;
+    border-color: #FFD700;
+}
