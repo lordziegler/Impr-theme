@@ -135,7 +135,7 @@ scrollbar {
 scrollbar slider {
     background-color: #A07820;
     border: none;
-    border-radius: 4px;
+    border-radius: 0;
     min-width: 6px;
     min-height: 6px;
     margin: 1px;
