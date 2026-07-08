@@ -179,6 +179,6 @@ scrollbar slider:active { background-color: #FFD700; }
 scrollbar button { opacity: 0; min-width: 0; min-height: 0; padding: 0; }
 
 progressbar trough { background-color: #141008; border-color: #2A2010; }
-progressbar progress { background-image: linear-gradient(to right, #A07820, #FFD700); }
+progressbar progress { background-color: #C8960C; }
 
 textview text selection { background-color: #1E1808; color: #FFD700; }
