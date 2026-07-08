@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="400" height="300" version="1.1">
+  <defs>
+    <linearGradient id="sh-up"    x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#000000" stop-opacity="0.5"/><stop offset="1" stop-color="#000000" stop-opacity="0"/></linearGradient>
+    <linearGradient id="sh-down"  x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000000" stop-opacity="0.5"/><stop offset="1" stop-color="#000000" stop-opacity="0"/></linearGradient>
+    <linearGradient id="sh-left"  x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#000000" stop-opacity="0.5"/><stop offset="1" stop-color="#000000" stop-opacity="0"/></linearGradient>
+    <linearGradient id="sh-right" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000000" stop-opacity="0.5"/><stop offset="1" stop-color="#000000" stop-opacity="0"/></linearGradient>
+    <radialGradient id="sh-rad"><stop offset="0" stop-color="#000000" stop-opacity="0.5"/><stop offset="1" stop-color="#000000" stop-opacity="0"/></radialGradient>
+  </defs>
+
+  <!-- ===================== prefix: decoration (active) ===================== -->
+  <!-- top: 32w x 51h = 16 shadow + 1px #C8960C border + 34px #1A1408 titlebar -->
+  <g id="decoration-top">
+    <rect x="0" y="0"  width="32" height="16" fill="url(#sh-up)"/>
+    <rect x="0" y="16" width="32" height="1"  fill="#C8960C"/>
+    <rect x="0" y="17" width="32" height="34" fill="#1A1408"/>
+  </g>
+  <!-- left/right: 17w = 16 shadow + 1px border; body height tile 32 -->
+  <g id="decoration-left" transform="translate(0,60)">
+    <rect x="0"  y="0" width="16" height="32" fill="url(#sh-left)"/>
+    <rect x="16" y="0" width="1"  height="32" fill="#C8960C"/>
+  </g>
+  <g id="decoration-right" transform="translate(30,60)">
+    <rect x="0" y="0" width="1"  height="32" fill="#C8960C"/>
+    <rect x="1" y="0" width="16" height="32" fill="url(#sh-right)"/>
+  </g>
+  <!-- bottom: 17h = 1px border + 16 shadow -->
+  <g id="decoration-bottom" transform="translate(0,100)">
+    <rect x="0" y="0" width="32" height="1"  fill="#C8960C"/>
+    <rect x="0" y="1" width="32" height="16" fill="url(#sh-down)"/>
+  </g>
+  <!-- corners: 17w x 51h (top) / 17w x 17h (bottom); square meeting of border lines -->
+  <g id="decoration-topleft" transform="translate(60,0)">
+    <circle cx="17" cy="17" r="16" fill="url(#sh-rad)"/>
+    <rect x="16" y="16" width="1" height="35" fill="#C8960C"/>
+    <rect x="16" y="16" width="1" height="1"  fill="#C8960C"/>
+  </g>
+  <g id="decoration-topright" transform="translate(90,0)">
+    <circle cx="0" cy="17" r="16" fill="url(#sh-rad)"/>
+    <rect x="0" y="16" width="1" height="35" fill="#C8960C"/>
+  </g>
+  <g id="decoration-bottomleft" transform="translate(60,120)">
+    <circle cx="17" cy="0" r="16" fill="url(#sh-rad)"/>
+    <rect x="16" y="0" width="1" height="1" fill="#C8960C"/>
+  </g>
+  <g id="decoration-bottomright" transform="translate(90,120)">
+    <circle cx="0" cy="0" r="16" fill="url(#sh-rad)"/>
+    <rect x="0" y="0" width="1" height="1" fill="#C8960C"/>
+  </g>
+
+  <!-- ================= prefix: decoration-inactive ================= -->
+  <g id="decoration-inactive-top" transform="translate(150,0)">
+    <rect x="0" y="0"  width="32" height="16" fill="url(#sh-up)" opacity="0.6"/>
+    <rect x="0" y="16" width="32" height="1"  fill="#2A2010"/>
+    <rect x="0" y="17" width="32" height="34" fill="#141008"/>
+  </g>
+  <g id="decoration-inactive-left" transform="translate(150,60)">
+    <rect x="0"  y="0" width="16" height="32" fill="url(#sh-left)" opacity="0.6"/>
+    <rect x="16" y="0" width="1"  height="32" fill="#2A2010"/>
+  </g>
+  <g id="decoration-inactive-right" transform="translate(180,60)">
+    <rect x="0" y="0" width="1"  height="32" fill="#2A2010"/>
+    <rect x="1" y="0" width="16" height="32" fill="url(#sh-right)" opacity="0.6"/>
+  </g>
+  <g id="decoration-inactive-bottom" transform="translate(150,100)">
+    <rect x="0" y="0" width="32" height="1"  fill="#2A2010"/>
+    <rect x="0" y="1" width="32" height="16" fill="url(#sh-down)" opacity="0.6"/>
+  </g>
+  <g id="decoration-inactive-topleft" transform="translate(210,0)">
+    <circle cx="17" cy="17" r="16" fill="url(#sh-rad)" opacity="0.6"/>
+    <rect x="16" y="16" width="1" height="35" fill="#2A2010"/>
+  </g>
+  <g id="decoration-inactive-topright" transform="translate(240,0)">
+    <circle cx="0" cy="17" r="16" fill="url(#sh-rad)" opacity="0.6"/>
+    <rect x="0" y="16" width="1" height="35" fill="#2A2010"/>
+  </g>
+  <g id="decoration-inactive-bottomleft" transform="translate(210,120)">
+    <circle cx="17" cy="0" r="16" fill="url(#sh-rad)" opacity="0.6"/>
+    <rect x="16" y="0" width="1" height="1" fill="#2A2010"/>
+  </g>
+  <g id="decoration-inactive-bottomright" transform="translate(240,120)">
+    <circle cx="0" cy="0" r="16" fill="url(#sh-rad)" opacity="0.6"/>
+    <rect x="0" y="0" width="1" height="1" fill="#2A2010"/>
+  </g>
+</svg>
