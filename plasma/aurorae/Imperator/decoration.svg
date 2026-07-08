@@ -4,7 +4,15 @@
     <linearGradient id="sh-down"  x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000000" stop-opacity="0.5"/><stop offset="1" stop-color="#000000" stop-opacity="0"/></linearGradient>
     <linearGradient id="sh-left"  x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#000000" stop-opacity="0.5"/><stop offset="1" stop-color="#000000" stop-opacity="0"/></linearGradient>
     <linearGradient id="sh-right" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000000" stop-opacity="0.5"/><stop offset="1" stop-color="#000000" stop-opacity="0"/></linearGradient>
-    <radialGradient id="sh-rad"><stop offset="0" stop-color="#000000" stop-opacity="0.5"/><stop offset="1" stop-color="#000000" stop-opacity="0"/></radialGradient>
+
+    <!-- Corner shadows: userSpaceOnUse radials centered on the window's outer
+         border corner in each corner group's local coords, paired with a
+         quarter-disc path so the element bbox stays exactly the tile size
+         (Qt SVG ignores clipPath, so a full circle may not be used). -->
+    <radialGradient id="sh-rad-tl" gradientUnits="userSpaceOnUse" cx="16" cy="16" r="16"><stop offset="0" stop-color="#000000" stop-opacity="0.5"/><stop offset="1" stop-color="#000000" stop-opacity="0"/></radialGradient>
+    <radialGradient id="sh-rad-tr" gradientUnits="userSpaceOnUse" cx="1"  cy="16" r="16"><stop offset="0" stop-color="#000000" stop-opacity="0.5"/><stop offset="1" stop-color="#000000" stop-opacity="0"/></radialGradient>
+    <radialGradient id="sh-rad-bl" gradientUnits="userSpaceOnUse" cx="16" cy="1"  r="16"><stop offset="0" stop-color="#000000" stop-opacity="0.5"/><stop offset="1" stop-color="#000000" stop-opacity="0"/></radialGradient>
+    <radialGradient id="sh-rad-br" gradientUnits="userSpaceOnUse" cx="1"  cy="1"  r="16"><stop offset="0" stop-color="#000000" stop-opacity="0.5"/><stop offset="1" stop-color="#000000" stop-opacity="0"/></radialGradient>
   </defs>
 
   <!-- ===================== prefix: decoration (active) ===================== -->
@@ -30,20 +38,19 @@
   </g>
   <!-- corners: 17w x 51h (top) / 17w x 17h (bottom); square meeting of border lines -->
   <g id="decoration-topleft" transform="translate(60,0)">
-    <circle cx="17" cy="17" r="16" fill="url(#sh-rad)"/>
+    <path d="M 16,0 A 16,16 0 0 0 0,16 L 16,16 Z" fill="url(#sh-rad-tl)"/>
     <rect x="16" y="16" width="1" height="35" fill="#C8960C"/>
-    <rect x="16" y="16" width="1" height="1"  fill="#C8960C"/>
   </g>
   <g id="decoration-topright" transform="translate(90,0)">
-    <circle cx="0" cy="17" r="16" fill="url(#sh-rad)"/>
+    <path d="M 1,0 A 16,16 0 0 1 17,16 L 1,16 Z" fill="url(#sh-rad-tr)"/>
     <rect x="0" y="16" width="1" height="35" fill="#C8960C"/>
   </g>
   <g id="decoration-bottomleft" transform="translate(60,120)">
-    <circle cx="17" cy="0" r="16" fill="url(#sh-rad)"/>
+    <path d="M 0,1 A 16,16 0 0 0 16,17 L 16,1 Z" fill="url(#sh-rad-bl)"/>
     <rect x="16" y="0" width="1" height="1" fill="#C8960C"/>
   </g>
   <g id="decoration-bottomright" transform="translate(90,120)">
-    <circle cx="0" cy="0" r="16" fill="url(#sh-rad)"/>
+    <path d="M 17,1 A 16,16 0 0 1 1,17 L 1,1 Z" fill="url(#sh-rad-br)"/>
     <rect x="0" y="0" width="1" height="1" fill="#C8960C"/>
   </g>
 
@@ -66,19 +73,19 @@
     <rect x="0" y="1" width="32" height="16" fill="url(#sh-down)" opacity="0.6"/>
   </g>
   <g id="decoration-inactive-topleft" transform="translate(210,0)">
-    <circle cx="17" cy="17" r="16" fill="url(#sh-rad)" opacity="0.6"/>
+    <path d="M 16,0 A 16,16 0 0 0 0,16 L 16,16 Z" fill="url(#sh-rad-tl)" opacity="0.6"/>
     <rect x="16" y="16" width="1" height="35" fill="#2A2010"/>
   </g>
   <g id="decoration-inactive-topright" transform="translate(240,0)">
-    <circle cx="0" cy="17" r="16" fill="url(#sh-rad)" opacity="0.6"/>
+    <path d="M 1,0 A 16,16 0 0 1 17,16 L 1,16 Z" fill="url(#sh-rad-tr)" opacity="0.6"/>
     <rect x="0" y="16" width="1" height="35" fill="#2A2010"/>
   </g>
   <g id="decoration-inactive-bottomleft" transform="translate(210,120)">
-    <circle cx="17" cy="0" r="16" fill="url(#sh-rad)" opacity="0.6"/>
+    <path d="M 0,1 A 16,16 0 0 0 16,17 L 16,1 Z" fill="url(#sh-rad-bl)" opacity="0.6"/>
     <rect x="16" y="0" width="1" height="1" fill="#2A2010"/>
   </g>
   <g id="decoration-inactive-bottomright" transform="translate(240,120)">
-    <circle cx="0" cy="0" r="16" fill="url(#sh-rad)" opacity="0.6"/>
+    <path d="M 17,1 A 16,16 0 0 1 1,17 L 1,1 Z" fill="url(#sh-rad-br)" opacity="0.6"/>
     <rect x="0" y="0" width="1" height="1" fill="#2A2010"/>
   </g>
 </svg>
