@@ -1,0 +1,16 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "sebastianz89773@outlook.com",
+                "Name": "Ziegler"
+            }
+        ],
+        "Description": "CRT amber, flat and square — House Corrino aesthetic. Follows the active color scheme; ships only geometry overrides, falls back to Breeze for everything else.",
+        "Id": "imperator",
+        "License": "LGPL-2.0+",
+        "Name": "Imperator",
+        "Version": "1.0"
+    },
+    "X-Plasma-API": "5.0"
+}
