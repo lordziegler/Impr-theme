@@ -28,9 +28,11 @@ THEME_NAME="Imperator"                # GTK/icon theme name
 STAMP="$(date +%Y%m%d-%H%M%S)"
 BACKUP="$HOME/imperator-theme-backup-$STAMP"
 
-# Tier-1 packages from kde-minimal-deps.md, plus the icon/cursor sources.
-# plasma-workspace is intentionally NOT here (see apply_colorscheme).
-PACMAN_PKGS=(plasma-integration kde-gtk-config kactivitymanagerd xsettingsd
+# Minimal set for niri (see kde-minimal-deps.md for why plasma-integration /
+# kde-gtk-config are NOT here: on Arch/CachyOS they pull plasma-workspace in
+# full via xdg-desktop-portal-kde, ~50 packages). qt6ct is the load-bearing
+# Qt theme bridge instead; kactivitymanagerd/xsettingsd stay for KF6 + XWayland.
+PACMAN_PKGS=(kactivitymanagerd xsettingsd qt6ct
              breeze breeze-icons breeze-gtk)
 AUR_PKGS=(char-white)                 # primary inherited icon theme (folders)
 
@@ -153,7 +155,7 @@ gsettings set org.gnome.desktop.interface gtk-theme    ${prev_gtk} 2>/dev/null |
 gsettings set org.gnome.desktop.interface color-scheme ${prev_color} 2>/dev/null || true
 
 command -v kbuildsycoca6 >/dev/null 2>&1 && kbuildsycoca6 >/dev/null 2>&1 || true
-pkill -HUP xsettingsd 2>/dev/null || true
+command -v systemctl >/dev/null 2>&1 && systemctl --user restart xsettingsd.service 2>/dev/null || true
 echo "Revert complete. Relaunch GTK/Qt apps to see the previous theme."
 REVERT
   chmod +x "$BACKUP/REVERT.sh"
@@ -267,10 +269,15 @@ apply_live() {
     && gtk-update-icon-cache -f -t "$REPO/icons" >/dev/null 2>&1 || true
   command -v kbuildsycoca6 >/dev/null 2>&1 && { kbuildsycoca6 >/dev/null 2>&1 && info "rebuilt KDE sycoca cache"; } || true
 
-  # Nudge xsettingsd (XWayland clients) and the systemd user environment.
-  pkill -HUP xsettingsd 2>/dev/null && info "reloaded xsettingsd" || true
-  command -v systemctl >/dev/null 2>&1 \
-    && systemctl --user import-environment GTK_THEME QT_QPA_PLATFORMTHEME 2>/dev/null || true
+  # Restart xsettingsd (XWayland clients) and refresh the systemd user environment.
+  # NOTE: `pkill -HUP` looks like the natural "reload" nudge and the packaged
+  # unit's ExecReload agrees (`kill -HUP $MAINPID`), but this xsettingsd build
+  # doesn't survive SIGHUP — it just dies, and with no Restart= it stays down.
+  # Go through systemd instead so it's supervised back up.
+  if command -v systemctl >/dev/null 2>&1; then
+    systemctl --user restart xsettingsd.service 2>/dev/null && info "restarted xsettingsd" || true
+    systemctl --user import-environment GTK_THEME QT_QPA_PLATFORMTHEME 2>/dev/null || true
+  fi
 }
 
 # ---------------------------------------------------------------------------
@@ -284,7 +291,7 @@ checklist() {
       "qdbus6 org.kde.kded6 /kded org.kde.kded6.loadedModules | grep -q gtkconfig"
   chk "xsettingsd running"                 "pgrep -x xsettingsd"
   chk "kactivitymanagerd active"           "systemctl --user is-active plasma-kactivitymanagerd"
-  chk "QT_QPA_PLATFORMTHEME == kde"        "[ \"\${QT_QPA_PLATFORMTHEME:-}\" = kde ]"
+  chk "QT_QPA_PLATFORMTHEME == qt6ct"      "[ \"\${QT_QPA_PLATFORMTHEME:-}\" = qt6ct ]"
   chk "Imperator icon theme resolvable"    "[ -e \"$DATA/icons/$THEME_NAME/index.theme\" ]"
   chk "kdeglobals ColorScheme == $SCHEME_NAME" \
       "grep -q '^ColorScheme=$SCHEME_NAME' \"$CONFIG/kdeglobals\""

@@ -1,57 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" version="1.1">
- <defs>
-   <style id="current-color-scheme" type="text/css">
-   .ColorScheme-Text { color: #d4a843; } .ColorScheme-Highlight { color: #ffd700; }
-  </style>
-  <linearGradient id="arrongin" x1="0%" x2="0%" y1="0%" y2="100%">
-   <stop offset="0%" style="stop-color: #dd9b44; stop-opacity: 1"/>
-   <stop offset="100%" style="stop-color: #ad6c16; stop-opacity: 1"/>
-  </linearGradient>
-  <linearGradient id="aurora" x1="0%" x2="0%" y1="0%" y2="100%">
-   <stop offset="0%" style="stop-color: #09D4DF; stop-opacity: 1"/>
-   <stop offset="100%" style="stop-color: #9269F4; stop-opacity: 1"/>
-  </linearGradient>
-  <linearGradient id="cyberneon" x1="0%" x2="0%" y1="0%" y2="100%">
-    <stop offset="0" style="stop-color: #0abdc6; stop-opacity: 1"/>
-    <stop offset="1" style="stop-color: #ea00d9; stop-opacity: 1"/>
-  </linearGradient>
-  <linearGradient id="fitdance" x1="0%" x2="0%" y1="0%" y2="100%">
-   <stop offset="0%" style="stop-color: #c8960c; stop-opacity: 1"/>
-   <stop offset="100%" style="stop-color: #5b8da8; stop-opacity: 1"/>
-  </linearGradient>
-  <linearGradient id="oomox" x1="0%" x2="0%" y1="0%" y2="100%">
-   <stop offset="0%" style="stop-color: #efefe7; stop-opacity: 1"/>
-   <stop offset="100%" style="stop-color: #8f8f8b; stop-opacity: 1"/>
-  </linearGradient>
-  <linearGradient id="rainblue" x1="0%" x2="0%" y1="0%" y2="100%">
-   <stop offset="0%" style="stop-color: #00F260; stop-opacity: 1"/>
-   <stop offset="100%" style="stop-color: #0575E6; stop-opacity: 1"/>
-  </linearGradient>
-  <linearGradient id="sunrise" x1="0%" x2="0%" y1="0%" y2="100%">
-   <stop offset="0%" style="stop-color: #FF8501; stop-opacity: 1"/>
-   <stop offset="100%" style="stop-color: #c8960c; stop-opacity: 1"/>
-  </linearGradient>
-  <linearGradient id="telinkrin" x1="0%" x2="0%" y1="0%" y2="100%">
-   <stop offset="0%" style="stop-color: #b2ced6; stop-opacity: 1"/>
-   <stop offset="100%" style="stop-color: #6da5b7; stop-opacity: 1"/>
-  </linearGradient>
-  <linearGradient id="60spsycho" x1="0%" x2="0%" y1="0%" y2="100%">
-   <stop offset="0%" style="stop-color: #df5940; stop-opacity: 1"/>
-   <stop offset="25%" style="stop-color: #d8d15f; stop-opacity: 1"/>
-   <stop offset="50%" style="stop-color: #e9882a; stop-opacity: 1"/>
-   <stop offset="100%" style="stop-color: #279362; stop-opacity: 1"/>
-  </linearGradient>
-  <linearGradient id="90ssummer" x1="0%" x2="0%" y1="0%" y2="100%">
-   <stop offset="0%" style="stop-color: #f618c7; stop-opacity: 1"/>
-   <stop offset="20%" style="stop-color: #94ffab; stop-opacity: 1"/>
-   <stop offset="50%" style="stop-color: #fbfd54; stop-opacity: 1"/>
-   <stop offset="100%" style="stop-color: #0f83ae; stop-opacity: 1"/>
-  </linearGradient>
- </defs>
- <g transform="translate(-512 -32)">
-  <path fill="currentColor" class="ColorScheme-Text" d="M526 37v-2h-2.002z" overflow="visible"/>
-  <path fill="currentColor" class="ColorScheme-Text" d="M514 39v8h9v-1h-8v-7.667zm11.002-1L525 47h1v-8z"/>
-  <path fill="currentColor" class="ColorScheme-Text" d="M520 40.986a8.47 8.47 0 0 1 .607-.122c.253-.043.543-.064.872-.064.295 0 .54.043.735.129.195.08.35.197.465.35.119.147.202.326.25.535.047.21.071.44.071.693V46.2h-3z"/>
-  <path fill="currentColor" fill-rule="evenodd" class="ColorScheme-Text" d="M520 32.293l-7.854 7.853.708.708L520 33.707l7.146 7.147.708-.708z" overflow="visible"/>
- </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+  <path fill="#FFD700" d="M 3.994 1 C 2.736 1.015 1.815 0.971 1.062 1.387 C 0.672 1.608 0.374 1.961 0.222 2.383 C 0.058 2.821 0 3.343 0 4 L 0 12 C 0 12.658 0.058 13.179 0.223 13.617 C 0.387 14.056 0.686 14.407 1.063 14.615 C 1.815 15.031 2.736 14.985 3.994 15 L 12.006 15 C 13.264 14.985 14.185 15.03 14.938 14.615 C 15.314 14.408 15.613 14.055 15.778 13.617 C 15.942 13.179 16 12.657 16 12 L 16 6 C 16 5.342 15.942 4.821 15.777 4.383 C 15.757 4.328 15.729 4.279 15.703 4.229 L 15.676 4.172 C 15.514 3.842 15.257 3.568 14.938 3.385 C 14.185 2.969 13.264 3.015 12.006 3 L 8.967 3 L 6.945 1 L 3.996 1 L 3.994 1 Z"/>
+  <g fill="#8a5a00" transform="translate(3.546 5.493) scale(0.5567)">
+    <path d="M 14,5 l 0,-2 l -2.002,0 z"/>
+    <path d="M 2,7 l 0,8 l 9,0 l 0,-1 l -8,0 l 0,-7.667 z m 11.002,-1 L 13,15 l 1,0 l 0,-8 z"/>
+    <path d="M 8,8.986 a 8.47,8.47 0 0,1 0.607,-0.122 c 0.253,-0.043 0.543,-0.064 0.872,-0.064 c 0.295,0 0.54,0.043 0.735,0.129 c 0.195,0.08 0.35,0.197 0.465,0.35 c 0.119,0.147 0.202,0.326 0.25,0.535 c 0.047,0.21 0.071,0.44 0.071,0.693 L 11,14.2 l -3,0 z"/>
+    <path fill-rule="evenodd" d="M 8,0.293 l -7.854,7.853 l 0.708,0.708 L 8,1.707 l 7.146,7.147 l 0.708,-0.708 z"/>
+  </g>
 </svg>
