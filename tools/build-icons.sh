@@ -1,45 +1,29 @@
 #!/usr/bin/env bash
 # Rebuild the Imperator icon theme's char-white-derived categories.
-# Idempotent: deletes and re-copies the derived categories. Hand-made
-# places/* files are never touched: the copy loop skips any name that
-# already exists (in any form), and the recolor pass only visits places
-# files this script itself created (tracked via a manifest) — walking all
-# of places/ would rewrite the hand-made amber folders.
+# Idempotent: deletes and re-copies the derived categories, then recolors
+# them to the amber palette. places/ is intentionally left ALONE: folder
+# icons are inherited straight from char-white (Inherits=char-white in
+# index.theme), and the only files physically present under places/ are the
+# hand-made amber non-folder icons (user-home, user-trash, bookmarks,
+# network-*, insync). This script never copies or recolors places/, so a
+# rebuild can never re-amber the folders.
 set -euo pipefail
 SRC=/usr/share/icons/char-white
 DST="$(cd "$(dirname "$0")/.." && pwd)/icons"
 CATS=(actions apps devices emblems mimetypes panel status scalable-max-32)
-MANIFEST=$(mktemp)
-trap 'rm -f "$MANIFEST"' EXIT
 
 for c in "${CATS[@]}"; do
   rm -rf "$DST/$c"
   cp -a "$SRC/$c" "$DST/$c"
 done
-# places: additive only — never overwrite the hand-made amber folders.
-# cp -an alone is not enough: char-white aliases size dirs as symlinks
-# (16@2x -> 16), and when the destination name already exists as a real
-# hand-made directory, cp -an copies INTO it (nesting a dangling symlink)
-# instead of skipping. Test the DESTINATION: if the name is already owned
-# in any form, skip. (Testing the source's type doesn't work — test -d
-# dereferences symlinks, so a symlink-to-dir alias passes -d.)
-while IFS= read -r -d '' f; do
-  rel=${f#"$SRC/places/"}
-  dst="$DST/places/$rel"
-  if [ -e "$dst" ] || [ -L "$dst" ]; then
-    continue   # name already owned by hand-made content; never touch it
-  fi
-  mkdir -p "$DST/places/$(dirname "$rel")"
-  cp -a "$f" "$dst"
-  printf '%s\0' "$dst" >> "$MANIFEST"
-done < <(find "$SRC/places" \( -type f -o -type l \) -print0)
 
 # Recolor regular .svg files only (symlinks resolve to recolored targets).
-# Derived categories are walked in full; places is restricted to the files
-# the copy loop just created — hand-made bytes must survive untouched.
-python3 - "$DST" "$MANIFEST" <<'PYEOF'
+# Only the derived categories are walked; places/ is never visited so the
+# hand-made amber non-folder icons and the inherited char-white folders
+# both stay untouched.
+python3 - "$DST" <<'PYEOF'
 import os, re, sys
-root, manifest = sys.argv[1], sys.argv[2]
+root = sys.argv[1]
 cats = ['actions','apps','devices','emblems','mimetypes','panel','status',
         'scalable-max-32']
 subs = [
@@ -59,8 +43,6 @@ for cat in cats:
     for dirpath, _, files in os.walk(os.path.join(root, cat)):
         for name in files:
             targets.append(os.path.join(dirpath, name))
-with open(manifest, 'rb') as mf:
-    targets += [p.decode() for p in mf.read().split(b'\0') if p]
 n = 0
 for p in targets:
     if not p.endswith('.svg') or os.path.islink(p) or not os.path.isfile(p):
@@ -99,7 +81,7 @@ for cat in sorted(os.listdir(root)):
     # categories whose icons sit directly in the category dir (e.g. scalable-max-32/status)
 with open(os.path.join(root, 'index.theme'), 'w') as f:
     f.write('[Icon Theme]\nName=Imperator\n')
-    f.write('Comment=char-white line icons in CRT amber - House Corrino aesthetic\n')
+    f.write('Comment=char-white line icons recolored CRT amber; folders inherited from char-white - House Corrino aesthetic\n')
     f.write('Inherits=char-white,breeze-dark,hicolor\n')
     f.write('Directories=' + ','.join(d for d, _ in dirs) + '\n\n')
     for d, sec in dirs:
