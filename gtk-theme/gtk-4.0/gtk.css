@@ -1,7 +1,19 @@
 /* ============================================================
    IMPERATOR GTK4 — CRT Amber / House Corrino aesthetic
-   Same strategy as GTK3: redefine Breeze tokens, then import structure.
-   Additionally defines libadwaita named colors for GNOME apps.
+
+   libadwaita apps (GNOME 42+, most modern GTK4 apps) ignore
+   gtk-theme-name entirely by design and only read the named
+   @define-color tokens below (accent_color, window_bg_color,
+   headerbar_bg_color, etc.) — that mechanism already works
+   correctly and needs no external theme file.
+
+   For the shrinking set of non-libadwaita GTK4 apps, the same
+   self-contained structural rules as gtk-theme/gtk-3.0/gtk.css
+   apply below (GTK4 selectors are compatible with GTK3's for
+   these base widgets). No @import of an external theme package:
+   this system has no loose gtk-4.0/gtk.css to import from (GTK4
+   ships Adwaita as a compiled GResource, not a loose file), so
+   the previous @import silently applied zero rules.
    ============================================================ */
 
 /* ---- Redefine Breeze tokens ---- */
@@ -151,10 +163,102 @@
 @define-color shade_color rgba(0,0,0,0.25);
 @define-color scrollbar_outline_color rgba(14,12,8,0.6);
 
-/* ---- Import Breeze-Dark GTK4 widget structure ---- */
-@import url("/usr/share/themes/Breeze-Dark/gtk-4.0/gtk.css");
+/* ============================================================
+   Base structure for non-libadwaita GTK4 apps (libadwaita apps
+   never reach these selectors — their own compiled structure
+   consumes the named colors above instead).
+   ============================================================ */
 
-/* ---- Post-import: hard-coded values Breeze doesn't expose as variables ---- */
+window, .background {
+    background-color: @theme_bg_color_breeze;
+    color: @theme_fg_color_breeze;
+}
+
+window.backdrop, .background:backdrop {
+    background-color: @theme_unfocused_bg_color_breeze;
+    color: @theme_unfocused_fg_color_breeze;
+}
+
+button {
+    background-color: @theme_button_background_normal_breeze;
+    color: @theme_button_foreground_normal_breeze;
+    border: 1px solid @borders_breeze;
+    border-radius: 0;
+    padding: 4px 10px;
+}
+
+button:hover {
+    border-color: @theme_button_decoration_hover_breeze;
+    color: @theme_view_hover_decoration_color_breeze;
+}
+
+button:active, button:checked {
+    background-color: @theme_selected_bg_color_breeze;
+    border-color: @theme_button_decoration_focus_breeze;
+    color: @theme_button_foreground_active_breeze;
+}
+
+button:disabled {
+    background-color: @theme_button_background_insensitive_breeze;
+    color: @theme_button_foreground_insensitive_breeze;
+}
+
+entry {
+    background-color: @theme_base_color_breeze;
+    color: @theme_text_color_breeze;
+    border: 1px solid @borders_breeze;
+    border-radius: 0;
+    padding: 4px 6px;
+}
+
+entry selection {
+    background-color: @theme_selected_bg_color_breeze;
+    color: @theme_selected_fg_color_breeze;
+}
+
+headerbar, .titlebar {
+    background-color: @theme_header_background_breeze;
+    color: @theme_header_foreground_breeze;
+    border-bottom: 1px solid @borders_breeze;
+    box-shadow: none;
+    min-height: 38px;
+}
+
+headerbar:backdrop, .titlebar:backdrop {
+    background-color: @theme_header_background_backdrop_breeze;
+    color: @theme_header_foreground_backdrop_breeze;
+}
+
+menu, popover, popover.background {
+    background-color: @theme_base_color_breeze;
+    color: @theme_text_color_breeze;
+    border: 1px solid @borders_breeze;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+row:hover { background-color: @theme_hovering_selected_bg_color_breeze; }
+row:selected {
+    background-color: @theme_selected_bg_color_breeze;
+    color: @theme_selected_fg_color_breeze;
+}
+
+checkbutton check, radiobutton radio {
+    background-color: @theme_base_color_breeze;
+    border: 1px solid @borders_breeze;
+    min-width: 14px;
+    min-height: 14px;
+}
+checkbutton check { border-radius: 0; }
+radiobutton radio { border-radius: 9999px; }
+checkbutton check:checked, radiobutton radio:checked {
+    background-color: @theme_selected_bg_color_breeze;
+    border-color: @theme_view_active_decoration_color_breeze;
+}
+
+separator { background-color: @borders_breeze; }
+
+/* ---- Fine-detail overrides ---- */
 
 tooltip {
     background-color: #1A1408;

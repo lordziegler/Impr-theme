@@ -7,7 +7,7 @@ The cross-toolkit theming source of truth: a GTK2/3/4 theme, an icon theme, Qt5 
 ## Design Philosophy
 
 - **One palette, propagated through each toolkit's native mechanism**, not a single custom CSS file apps are expected to import. GTK gets a real `index.theme` + per-version `gtk.css`; Qt6 gets a `qt6ct` color scheme + QSS stylesheet; Qt5/legacy KDE4-style apps get `Trolltech.conf`; anything reading XSETTINGS (XWayland clients via `xwayland-satellite`) gets `xsettingsd.conf`. Each toolkit is themed the way that toolkit actually expects to be themed.
-- **KDE Frameworks as the live GTK/Qt bridge, not a build-time export.** `kde-gtk-config`'s `gtkconfig` kded6 module watches `kdeglobals` and pushes color changes into GTK live; this directory's `gtk-config/` is the *destination* of that sync, while `gtk-theme/` is the standalone, portable GTK theme package usable even without the KDE daemons running. See `kde-minimal-deps.md` for exactly which KDE pieces this depends on.
+- **Static deployment, no live-sync daemon.** This is a minimal Niri-only setup with no KDE Frameworks bridge — no `kde-gtk-config`, `kded6`, or `plasma-kactivitymanagerd` (deliberately not installed; `qt6ct` is the active Qt theming path specifically to avoid `plasma-integration`'s hard dependency on `plasma-workspace`, see `niri/environment.kdl`). `gtk-config/` and `gtk-theme/` are static, symlinked config with no daemon pushing live updates; a palette change is applied by editing the repo and relaunching the app. `gtk-theme/gtk-{3,4}.0/gtk.css` is fully self-contained — it does not `@import` any external theme package, since this system has no loose Adwaita/Breeze `gtk.css` to import from (GTK3/4 ship Adwaita as a compiled GResource, not a loose file). See `kde-minimal-deps.md` for the full minimal package list.
 - **Icon theme inherits rather than replaces.** `icons/index.theme` declares `Inherits=char-white,breeze-dark,hicolor`. The char-white-derived categories (`actions`, `apps`, `devices`, `emblems`, `mimetypes`, `panel`, `status`) are recolored to the amber palette; **folder icons are inherited from char-white unchanged** (deliberately kept in char-white's original style); a small set of hand-made amber non-folder `places/*` icons (`user-home`, `user-trash`, `bookmarks`, `network-*`, `insync`) is provided on top. Anything not covered falls through to char-white, then Breeze Dark.
 - **`GDK_SCALE`/DPI values are hardcoded, not auto-detected**, because `gtk-xft-dpi=98304` (96 × 1024, i.e. 96 DPI in Pango units) is tuned for the reference display — this is a deliberate fixed value, not a placeholder.
 - **Color is defined once per session type and propagated by mechanism, not duplication.** In Plasma sessions, `plasma/colors/ImperatorDark.colors` is the single source: the desktoptheme and system icons follow it live via `ColorScheme-*` stylesheet classes, so those SVGs carry geometry edits only. Aurorae (which cannot read the scheme) is the one component with literal palette values.
@@ -18,22 +18,22 @@ The cross-toolkit theming source of truth: a GTK2/3/4 theme, an icon theme, Qt5 
 - Qt6 theming via `qt6ct`: `Fusion` base style + a custom QSS stylesheet + a dedicated color scheme file, plus matched font declarations for fixed and general fonts.
 - Qt5/legacy `Trolltech.conf` including a full `KWinPalette`/`Palette\active`/`Palette\disabled`/`Palette\inactive` set — covers older or KDE4-style Qt applications that read this file directly instead of qt6ct.
 - `xsettingsd.conf` mirrors the same theme name, cursor, DPI, and font settings via the XSETTINGS protocol for X11/XWayland clients.
-- `environment.d/90-gtk-theme.conf` sets `GTK_THEME=Imperator` and `QT_QPA_PLATFORMTHEME=kde` as systemd user-environment variables, ensuring they're present even for processes not spawned by niri directly.
+- `environment.d/90-gtk-theme.conf` sets `GTK_THEME=Imperator` and `QT_QPA_PLATFORMTHEME=qt6ct` as systemd user-environment variables, mirroring the same two keys `niri/environment.kdl` sets for niri-spawned processes — kept in sync by hand, covers processes activated by systemd `--user`/D-Bus instead.
 - Amber-recolored char-white icon categories (actions/apps/devices/emblems/mimetypes/panel/status) plus hand-made amber non-folder `places/*` icons; folder icons are inherited unchanged from char-white.
 
 ## Configuration Breakdown
 
 | Path | Responsibility | Why it exists |
 |---|---|---|
-| `gtk-theme/` | Standalone, portable GTK2/3/4 theme (`index.theme` + per-version `gtk.css`) | Installable independently as `~/.themes/Imperator`, usable without any KDE daemon running |
-| `gtk-config/gtk-3.0/`, `gtk-config/gtk-4.0/` | Live GTK settings (`settings.ini`), color variables (`colors.css`), compiled CSS (`gtk.css`), and window-decoration button assets | This is what actually ends up at `~/.config/gtk-3.0`/`~/.config/gtk-4.0` — the destination `kde-gtk-config`'s live sync writes to |
+| `gtk-theme/` | Standalone, portable, self-contained GTK2/3/4 theme (`index.theme` + per-version `gtk.css`) | Installable independently as `~/.themes/Imperator`; `gtk.css` has no `@import` of any external theme package, so nothing else needs to be installed for it to render fully |
+| `gtk-config/gtk-3.0/`, `gtk-config/gtk-4.0/` | Static GTK settings (`settings.ini`), color variables (`colors.css`), compiled CSS (`gtk.css`), and window-decoration button assets | This is what actually ends up at `~/.config/gtk-3.0`/`~/.config/gtk-4.0` — deployed once, edited in place; no daemon writes to it |
 | `gtkrc-2.0` | GTK2 fallback settings for the small number of remaining GTK2 apps | GTK2 does not read `~/.config/gtk-3.0`-style settings; it needs its own top-level `~/.config/gtkrc-2.0` |
 | `icons/` | The `Imperator` icon theme — inherits char-white, recolors the char-white-derived categories to amber and adds hand-made amber non-folder `places/*` icons; folder icons are inherited from char-white unchanged | Icon themes require a specific `index.theme` manifest declaring supported directories/sizes; this is a full, valid icon theme, not a loose collection of SVGs |
 | `plasma/colors/ImperatorDark.colors` | Plasma 6 color scheme (kdeglobals format) | Single color source for Plasma sessions; desktoptheme + icons follow it via `ColorScheme-*` |
 | `plasma/desktoptheme/imperator/` | Plasma Style (panel, dialogs, tooltips, task manager) | Geometry-only Breeze fork: squared corners; colors resolve from the scheme; missing files fall back to Breeze |
 | `plasma/aurorae/Imperator/` | KWin window decoration | 34px flat titlebar, 1px frame, radius 0, line-glyph buttons; literal colors (Aurorae can't read the scheme) |
 | `tools/` | Maintenance scripts (`square-plasma-svg.py`, `build-icons.sh`) | Regenerate the derived artifacts; both idempotent |
-| `qt6ct/qt6ct.conf` | Qt6 Configuration Tool settings — active color scheme path, icon theme, `Fusion` style, stylesheet reference, font declarations | Read by any Qt6 app when `QT_QPA_PLATFORMTHEME` resolves to `qt6ct` (currently dormant in favor of `kde`, see Notes) |
+| `qt6ct/qt6ct.conf` | Qt6 Configuration Tool settings — active color scheme path, icon theme, `Fusion` style, stylesheet reference, font declarations | Read by any Qt6 app; `QT_QPA_PLATFORMTHEME=qt6ct` is the active path (set in `niri/environment.kdl` and `environment.d/90-gtk-theme.conf`) |
 | `qt6ct/colors/imperator.conf` | The actual Qt6 color-role palette (window/button/text/highlight colors) | Referenced by path from `qt6ct.conf`'s `color_scheme_path` |
 | `qt6ct/qss/imperator.qss` | Qt stylesheet for widget-level styling beyond palette colors | Referenced by `qt6ct.conf`'s `stylesheet` key |
 | `Trolltech.conf` | Legacy Qt5/KDE4-era `.qt` ini settings — GUI effects, KWin palette, full active/disabled/inactive `Palette` arrays, font | Some Qt5 and older KDE-integrated apps read this file directly rather than going through qt6ct |
@@ -43,13 +43,18 @@ The cross-toolkit theming source of truth: a GTK2/3/4 theme, an icon theme, Qt5 
 
 ## Dependencies
 
+Minimal-dependency setup, deliberately without any KDE Frameworks bridge. See
+`kde-minimal-deps.md` for the full rationale and a checklist to verify none of
+the excluded packages crept back in.
+
 - GTK 3 and GTK 4 runtime libraries; GTK 2 only if legacy GTK2 apps are still in use
-- `kde-gtk-config` + `kded6` (KDE Frameworks) — provides the live `kdeglobals → gtk-config/` sync (see `kde-minimal-deps.md`)
-- `plasma-integration` — Qt6 `KDEPlasmaPlatformTheme6.so` platform-theme plugin, required for `QT_QPA_PLATFORMTHEME=kde` to take effect
-- `qt6ct` — **not currently installed**; the `qt6ct/` config is kept as a documented fallback should `QT_QPA_PLATFORMTHEME` ever be switched away from `kde` (see Notes)
+- `qt6-base` + `qt6ct` — active Qt6 theming path via `QT_QPA_PLATFORMTHEME=qt6ct`
 - `xsettingsd` — XSETTINGS daemon, launched by niri at session start
+- `xdg-desktop-portal` + `xdg-desktop-portal-gtk` — active portal backend (confirmed running; no `-kde` portal involved)
 - `char-white` (AUR) — the primary inherited icon theme; supplies the folder icons unchanged and is the source the amber categories are recolored from. **Required.**
-- `breeze-icons`, `breeze`, `breeze-cursors` — secondary icon fallback and the cursor theme
+- `breeze-icons`, `breeze-cursors` — secondary icon fallback and the cursor theme
+
+**Deliberately not installed**: `plasma-integration`, `kde-gtk-config`, `kded`/`kded6`, `plasma-kactivitymanagerd`, `xdg-desktop-portal-kde`, Kvantum, `qt5ct` — none of these are load-bearing for this theming pipeline; installing any of them would only add dependency weight (`plasma-integration` in particular drags in `plasma-workspace`). See `kde-minimal-deps.md` for what each one would have done and why it's unnecessary here.
 
 ## Usage
 
@@ -62,17 +67,17 @@ Plasma-session artifacts: `plasma/colors/ImperatorDark.colors` → `~/.local/sha
 - **Global palette change**: update `gtk-config/*/colors.css`, `qt6ct/colors/imperator.conf`, and `Trolltech.conf`'s `Palette\*` lines together — there is no single shared palette file all three toolkits read from; each toolkit's color format is independent.
 - **Icon set**: add or replace SVGs under `icons/places/<size>/`, keeping the naming convention (`folder-<name>.svg` / `folder-<name>-symbolic.svg`) and registering new sizes in `icons/index.theme`'s `Directories` list if introducing a new size bucket.
 - **Cursor theme**: `gtk-cursor-theme-name`/`gtk-cursor-theme-size` in the GTK settings files, `Gtk/CursorThemeName`/`Net/CursorBlink*` in `xsettingsd.conf`, and `CursorTheme` in `gtk-theme/index.theme`'s `X-GNOME-Metatheme` section — all three need updating together for a fully consistent cursor swap.
-- **Switching Qt theming backend**: change `QT_QPA_PLATFORMTHEME` in `environment.d/90-gtk-theme.conf` from `kde` to `qt6ct` to make the dormant `qt6ct/` configuration take effect instead of `plasma-integration`.
+- **`QT_QPA_PLATFORMTHEME` is `qt6ct` in both `niri/environment.kdl` and `environment.d/90-gtk-theme.conf`** — change it in both places together if ever switching Qt theming backend; leaving them out of sync means Qt apps theme differently depending on how they were spawned.
 
 ## Performance Considerations
 
 - The icon theme inherits rather than reimplements the full Breeze set — this keeps the icon cache (`icons/icon-theme.cache`) small and icon lookups fast, since only the small `places/*` override set needs checking before falling through to the inherited theme.
 - `xsettingsd` is a lightweight, long-running daemon with negligible idle cost; it only does work on an actual XSETTINGS value change, not continuously.
-- GTK's live settings reload (via the `colorreload-gtk-module`/`kde-gtk-config` sync) triggers a theme re-application in every running GTK app when `kdeglobals` changes — this is a real, if infrequent, per-app redraw cost, only paid when the user actually changes the system color scheme.
+- GTK settings changes (via `gtk-update-icon-cache`/relaunching apps) only cost a redraw when something actually changed — there's no background daemon polling for changes.
 
 ## Notes
 
-- **`qt6ct` is currently a dormant fallback, not the active Qt6 theming path.** `QT_QPA_PLATFORMTHEME=kde` (set in `niri/environment.kdl` and `environment.d/90-gtk-theme.conf`) routes Qt6 theming through `plasma-integration`'s platform-theme plugin instead. The `qt6ct/` configuration in this directory only takes effect if that environment variable is changed to `qt6ct`.
-- **`xdg-desktop-portal-kde` is installed as a hard dependency of `plasma-integration` but never actually activates as a portal backend** — the active portals are `gnome;gtk` per `/usr/share/xdg-desktop-portal/niri-portals.conf`. See `kde-minimal-deps.md` for the full evidence trail and the minimal package list needed to reproduce this setup without installing full KDE Plasma.
+- **`qt6ct` is the active Qt6 theming path**, via `QT_QPA_PLATFORMTHEME=qt6ct` (set in both `niri/environment.kdl` and `environment.d/90-gtk-theme.conf`). `plasma-integration`/`QT_QPA_PLATFORMTHEME=kde` is deliberately not used — it would pull `plasma-workspace` in as a hard dependency for no benefit in a Niri-only session.
+- **The active portal backend is `xdg-desktop-portal-gtk`**, confirmed running; there is no `xdg-desktop-portal-kde` installed in this setup. See `kde-minimal-deps.md` for the full minimal package list and why the KDE Frameworks bridge this repo used in an earlier iteration was dropped.
 - Icon theme `Inherits=char-white,breeze-dark,hicolor` means this theme **falls back to char-white (then Breeze Dark)** for anything it doesn't override — including folder icons, which are inherited from char-white unchanged. This is intentional scope-limiting, not missing coverage.
 - Font DPI (`gtk-xft-dpi=98304` / `Gdk/UnscaledDPI 98304`) is a fixed value tuned to a specific display; deploying on a different monitor/resolution may require recalculating this value (DPI × 1024).

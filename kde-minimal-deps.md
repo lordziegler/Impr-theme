@@ -1,87 +1,82 @@
-# KDE mínimo para el theming de Imperator (sin Plasma completo)
+# Dependencias mínimas para el theming de Imperator
 
-Evidencia recolectada en vivo el 2026-07-06 sobre el sistema actual (que ya tiene
-Plasma completo instalado). El objetivo: la próxima vez que se reinstale el
-sistema, saber exactamente qué paquetes KDE son necesarios para que el bridge
-de theming GTK/Qt siga funcionando bajo Niri, sin volver a tirar
-`plasma-desktop`/`plasma-workspace` completos.
+Reescrito el 2026-07-09 tras verificar el sistema en vivo. La versión anterior de
+este documento (2026-07-06) asumía un bridge KDE Frameworks (`kde-gtk-config`,
+`kded6`, `plasma-kactivitymanagerd`, `plasma-integration`) que **ya no está
+instalado ni corriendo en este sistema** — confirmado con `pacman -Qi` (paquetes
+no encontrados) y `ps aux` (ningún proceso `kded*`/`kde-gtk-config`). El propio
+`niri/environment.kdl` documenta por qué en su comentario junto a
+`QT_QPA_PLATFORMTHEME`: `plasma-integration` arrastra `plasma-workspace`
+completo como dependencia dura en CachyOS — exactamente lo que este entorno
+minimalista evita. `qt6ct` es la ruta activa, no un fallback dormido.
 
-## Por qué existen piezas de KDE en un setup de Niri
+## Arquitectura real (sin daemons KDE)
 
-Niri no tiene theming propio para apps GTK/Qt. Ese trabajo lo hacen tres
-demonios de KDE Frameworks corriendo en segundo plano, sin KWin ni Plasma
-Shell activos.
+Niri no tiene theming propio para apps GTK/Qt. En este setup ese trabajo lo hace,
+en su totalidad, configuración estática desplegada por symlink — **no** un daemon
+en segundo plano sincronizando nada en vivo:
 
-## Tier 1 — Imprescindibles (confirmado con evidencia, sin esto se rompe el theming)
+- **GTK3/GTK4**: `gtk-theme/` (tema instalado en `~/.local/share/themes/Imperator`)
+  + `gtk-config/` (`~/.config/gtk-{3,4}.0`) + la variable `GTK_THEME=Imperator`.
+  Autocontenido: no importa ningún paquete de tema externo.
+- **Qt6**: `qt6ct/` (`~/.config/qt6ct`) + `QT_QPA_PLATFORMTHEME=qt6ct`.
+- **XWayland/X11**: `xsettingsd` propaga los mismos valores vía el protocolo
+  XSETTINGS — es el único demonio de fondo real que este pipeline necesita.
 
-| Paquete | Rol confirmado | Evidencia |
+## Paquetes imprescindibles
+
+| Paquete | Rol | Nota |
 |---|---|---|
-| `plasma-integration` | Provee `KDEPlasmaPlatformTheme6.so`, el plugin que hace funcionar `QT_QPA_PLATFORMTHEME=kde` (seteado en `niri/environment.kdl:22`) | `pacman -Ql plasma-integration \| grep platformtheme` |
-| `kde-gtk-config` | Instala el módulo `gtkconfig` de kded6, que sincroniza `kdeglobals` → GTK3/4 en vivo | Módulo confirmado cargado vía `qdbus6 org.kde.kded6 /kded loadedModules` → `gtkconfig` |
-| `kded6` (paquete `kded`) | Demonio que hospeda el módulo `gtkconfig` de arriba | `systemctl --user` lo muestra `running`; es dependencia dura de `kde-gtk-config` |
-| `plasma-kactivitymanagerd` | Servicio corriendo que KF6 (kio/kservice) espera encontrar | Confirmado `running` en `systemctl --user list-units` |
-| `xsettingsd` | Propaga fuente/cursor/GTK settings a apps XWayland vía protocolo XSETTINGS | Proceso confirmado corriendo (`pgrep xsettingsd`); config en `~/.config/xsettingsd/xsettingsd.conf` |
+| `gtk3`, `gtk4` | Runtime GTK | Ya traen Adwaita compilado (GResource); no se usa como base del tema, Imperator es autocontenido |
+| `qt6-base` | Runtime Qt6 | — |
+| `qt6ct` | Lee `qt6ct/qt6ct.conf` cuando `QT_QPA_PLATFORMTHEME=qt6ct` | Confirmado instalado y activo |
+| `xsettingsd` | Propaga tema/cursor/DPI a clientes XWayland | Lanzado desde `niri/autostart.kdl` |
+| `xdg-desktop-portal` + `xdg-desktop-portal-gtk` | File pickers y otros diálogos del portal | Confirmados corriendo; no hay `-kde` compitiendo |
+| `char-white` (AUR) | Icon theme base heredado (`Inherits=`) | Provee todo lo que Imperator no recolorea a mano, incluyendo los iconos de carpeta |
+| `breeze-icons` | Fallback secundario de iconos (`Inherits=...,breeze-dark,hicolor`) | — |
+| `breeze-cursors` (o el paquete de cursor elegido) | Cursor del sistema | Configurado en `xsettingsd.conf`/`settings.ini`, no relacionado con el theming de widgets |
+| `gnome-keyring` | Backend de secretos del portal | — |
 
-## Tier 2 — Se instalan solas, no pelees contra ellas
+## Explícitamente NO necesario (y no instalado en este sistema)
 
-| Paquete | Por qué aparece igual |
+| Paquete | Por qué se descartó |
 |---|---|
-| `xdg-desktop-portal-kde` | Dependencia dura de `plasma-integration` (`pacman -Qi plasma-integration` lo lista en `Depends On`). **Nunca se activa como backend** (confirmado: 0 entradas en journal, `niri-portals.conf` solo prefiere `gnome;gtk`). Se queda instalado pero inerte — no intentes removerlo, pacman lo vuelve a pedir. |
-| `breeze-icons`, `kcolorscheme`, `kconfig`, `kcoreaddons`, etc. (KF6 base) | Dependencias transitivas de los paquetes de Tier 1. Pacman las resuelve solo. |
+| `plasma-integration` | Arrastra `plasma-workspace` como dependencia dura; su única función (habilitar `QT_QPA_PLATFORMTHEME=kde`) la cubre `qt6ct` sin esa carga |
+| `kde-gtk-config`, `kded`/`kded6` | Su función (sincronizar `kdeglobals` → GTK en vivo) no aplica: no hay sesión Plasma cuyo `kdeglobals` sincronizar; el tema GTK se despliega estático por symlink |
+| `plasma-kactivitymanagerd` | Servicio de actividades de Plasma Shell; sin Plasma Shell corriendo, no cumple ninguna función |
+| `xdg-desktop-portal-kde` | Backend de portal KDE; el backend activo es `xdg-desktop-portal-gtk` |
+| `plasma-desktop`, `plasma-workspace`, `kwin`, `plasmashell`, `systemsettings` | Desktop shell completo — Niri reemplaza toda esta capa |
+| Kvantum | Sin motor de estilo Qt adicional: `qt6ct` con `style=Fusion` + QSS propio ya cubre la geometría de "cero esquinas redondeadas" sin una pieza móvil más |
+| `qt5ct` | Sin apps Qt5 activas identificadas en este sistema; `Trolltech.conf` queda como fallback de costo cero para el puñado de apps legacy que puedan leerlo directamente |
 
-## Tier 3 — Portales/backends realmente activos (no son "KDE")
-
-Estos ya los tienes documentados en el repo, se listan aquí solo para cerrar el mapa:
-
-- `xdg-desktop-portal` + `xdg-desktop-portal-gtk` — backend real de portales (confirmado `running`), define file pickers.
-- Backend de secretos: `gnome-keyring` (declarado en `niri-portals.conf`: `org.freedesktop.impl.portal.Secret=gnome-keyring`), **no** kwallet.
-
-## Lo que NO hace falta instalar
-
-Confirmado por ausencia total de referencias en `niri/*.kdl`, scripts de autostart, waybar y fuzzel:
-
-- `plasma-desktop`, `plasma-workspace`, `kwin`, `plasmashell`, `systemsettings`, `krunner`, `kglobalaccel` (niri maneja sus propios binds), `kaccess`, `ksplash`, `powerdevil`, `kscreen`
-- Apps de `kde-applications`: `dolphin`, `okular`, `gwenview`, `ark`, `filelight`, `kcalc`, `kwalletmanager`, `partitionmanager`, `isoimagewriter`, `kinfocenter`, `milou`, `kmenuedit`
-- `spectacle` — las capturas de pantalla usan la acción nativa de niri (`screenshot`/`screenshot-screen`/`screenshot-window`, ver `binds.kdl:111-114`) + `satty` para anotar, no spectacle
-
-Excepción deliberada, no theming: `kdeconnect` (proceso `kdeconnectd` confirmado corriendo) y `konsole` sí se usan como apps normales — instálalos porque los usas, no porque el theming los necesite.
-
-## qt6ct — instalado pero dormido
-
-`qt6ct` está instalado y `theme/qt6ct/` tiene su config, pero con
-`QT_QPA_PLATFORMTHEME=kde` activo, qt6ct no es el que aplica el tema — es un
-fallback en reserva. No es necesario instalarlo para que nada se rompa; solo
-tenlo a mano si algún día cambias esa variable de entorno.
-
-## Instalación mínima recomendada
+## Checklist de verificación (sin daemons que consultar)
 
 ```sh
-sudo pacman -S plasma-integration kde-gtk-config kactivitymanagerd xsettingsd \
-               xdg-desktop-portal xdg-desktop-portal-gtk gnome-keyring
+# 1. Las variables de entorno llegan a la sesión
+echo $GTK_THEME $QT_QPA_PLATFORMTHEME   # Imperator qt6ct
+
+# 2. Los symlinks de despliegue existen y apuntan al repo
+readlink -f ~/.local/share/themes/Imperator
+readlink -f ~/.local/share/icons/Imperator
+readlink -f ~/.config/qt6ct
+
+# 3. El CSS de GTK parsea sin errores (no requiere GUI)
+python3 -c "
+import gi; gi.require_version('Gtk','3.0')
+from gi.repository import Gtk
+p = Gtk.CssProvider()
+p.connect('parsing-error', lambda *a: print('ERROR:', a))
+p.load_from_path('$HOME/.local/share/themes/Imperator/gtk-3.0/gtk.css')
+print('ok')
+"
+
+# 4. El portal activo es gtk, no kde
+cat /usr/share/xdg-desktop-portal/niri-portals.conf 2>/dev/null || \
+  cat /etc/xdg/xdg-desktop-portal/niri-portals.conf 2>/dev/null
+
+# 5. Ningún daemon KDE sobrante corriendo (no debería haber ninguno)
+pgrep -a -f "kded|kde-gtk-config|plasma-kactivitymanagerd"   # sin salida
 ```
 
-`xdg-desktop-portal-kde` y el resto de dependencias KF6 llegan solas por
-`plasma-integration`/`kde-gtk-config`. No agregues `plasma-desktop` ni
-`plasma-workspace` al comando de arriba.
-
-## Checklist post-instalación (verificar que nada se rompió)
-
-```sh
-# 1. El módulo gtkconfig debe estar cargado en kded6
-qdbus6 org.kde.kded6 /kded org.kde.kded6.loadedModules | grep gtkconfig
-
-# 2. xsettingsd debe estar corriendo
-pgrep -a xsettingsd
-
-# 3. kactivitymanagerd debe estar activo
-systemctl --user is-active plasma-kactivitymanagerd
-
-# 4. La variable de entorno Qt debe llegar a las apps
-echo $QT_QPA_PLATFORMTHEME   # debe imprimir "kde"
-
-# 5. El portal preferido sigue apuntando a gtk, no a kde
-cat /usr/share/xdg-desktop-portal/niri-portals.conf
-```
-
-Si los 5 checks pasan, el bridge de theming está completo sin haber tocado
-`plasma-desktop`.
+Si los 5 checks pasan, el pipeline de theming está completo sin ningún paquete
+de la tabla "explícitamente no necesario".
