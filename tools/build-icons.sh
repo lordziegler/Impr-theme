@@ -28,11 +28,21 @@ for c in "${CATS[@]}"; do
   cp -a "$SRC/$c" "$DST/$c"
 done
 
-# places/: only folder.svg and inode-directory.svg, copied and recolored
-# in place (never overwriting the hand-made places/ icons, since those two
-# names never collide with them).
+# places/: only the generic folder/directory icon plus the standard XDG
+# special-folder names, copied and recolored in place (never overwriting
+# the hand-made places/ icons, since none of these names collide with
+# them). `-f` on the char-white source path follows symlinks (e.g.
+# folder-downloads.svg -> folder-download.svg), so the recolored copy is
+# always a real file, never a dangling/symlinked one.
+PLACES_NAMES=(
+  folder.svg inode-directory.svg
+  folder-documents.svg folder-download.svg folder-downloads.svg
+  folder-music.svg folder-pictures.svg folder-videos.svg folder-video.svg
+  folder-publicshare.svg folder-templates.svg folder-public.svg
+  user-home.svg user-desktop.svg
+)
 for size in 16 16@2x 22 22@2x 24 24@2x 32 48; do
-  for name in folder.svg inode-directory.svg; do
+  for name in "${PLACES_NAMES[@]}"; do
     s="$SRC/places/$size/$name"
     [ -f "$s" ] || continue
     mkdir -p "$DST/places/$size"
@@ -40,7 +50,7 @@ for size in 16 16@2x 22 22@2x 24 24@2x 32 48; do
   done
 done
 mkdir -p "$DST/scalable/places"
-for name in folder.svg inode-directory.svg; do
+for name in "${PLACES_NAMES[@]}"; do
   s="$SRC/places/scalable/$name"
   [ -f "$s" ] && cp "$s" "$DST/scalable/places/$name"
 done
@@ -55,7 +65,13 @@ import os, re, sys
 root = sys.argv[1]
 cats = ['actions','apps','devices','emblems','mimetypes','panel','status',
         'scalable-max-32']
-places_only = {'folder.svg', 'inode-directory.svg'}
+places_only = {
+    'folder.svg', 'inode-directory.svg',
+    'folder-documents.svg', 'folder-download.svg', 'folder-downloads.svg',
+    'folder-music.svg', 'folder-pictures.svg', 'folder-videos.svg',
+    'folder-video.svg', 'folder-publicshare.svg', 'folder-templates.svg',
+    'folder-public.svg', 'user-home.svg', 'user-desktop.svg',
+}
 subs = [
     (re.compile(r'(\.ColorScheme-Text\s*\{\s*color:\s*)[^;}]+', re.I), r'\g<1>#d4a843'),
     (re.compile(r'(\.ColorScheme-Highlight\s*\{\s*color:\s*)[^;}]+', re.I), r'\g<1>#ffd700'),
