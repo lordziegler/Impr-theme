@@ -1,12 +1,23 @@
 #!/usr/bin/env bash
 # Rebuild the Imperator icon theme's char-white-derived categories.
 # Idempotent: deletes and re-copies the derived categories, then recolors
-# them to the amber palette. places/ is intentionally left ALONE: folder
-# icons are inherited straight from char-white (Inherits=char-white in
-# index.theme), and the only files physically present under places/ are the
-# hand-made amber non-folder icons (user-home, user-trash, bookmarks,
-# network-*, insync). This script never copies or recolors places/, so a
-# rebuild can never re-amber the folders.
+# them to the amber palette.
+#
+# places/ is NOT left alone (former design, proven wrong): the folder.svg
+# and inode-directory.svg generic icons under places/ used to be left as
+# raw char-white originals, on the assumption that Inherits=char-white plus
+# a running KDE color-scheme daemon would tint their embedded
+# ColorScheme-Text/currentColor stylesheet to amber live. Verified on a
+# real Niri + Dolphin/Filelight session with kdeglobals correctly set to
+# ImperatorDark: this dynamic tinting does not happen without
+# plasma-integration providing the KIconEngine, which this minimal setup
+# deliberately does not install. So folder.svg/inode-directory.svg are
+# recolored the exact same static way as every other category below -
+# baking the amber value directly into each SVG's own <style> block, which
+# works in any renderer, no daemon required. The rest of places/ (91 hand-
+# made non-folder icons: user-home, user-trash, bookmarks, network-*,
+# insync) is untouched, and no other places/ files are copied from
+# char-white - only folder.svg and inode-directory.svg, by exact name.
 set -euo pipefail
 SRC=/usr/share/icons/char-white
 DST="$(cd "$(dirname "$0")/.." && pwd)/icons"
@@ -17,15 +28,34 @@ for c in "${CATS[@]}"; do
   cp -a "$SRC/$c" "$DST/$c"
 done
 
+# places/: only folder.svg and inode-directory.svg, copied and recolored
+# in place (never overwriting the hand-made places/ icons, since those two
+# names never collide with them).
+for size in 16 16@2x 22 22@2x 24 24@2x 32 48; do
+  for name in folder.svg inode-directory.svg; do
+    s="$SRC/places/$size/$name"
+    [ -f "$s" ] || continue
+    mkdir -p "$DST/places/$size"
+    cp "$s" "$DST/places/$size/$name"
+  done
+done
+mkdir -p "$DST/scalable/places"
+for name in folder.svg inode-directory.svg; do
+  s="$SRC/places/scalable/$name"
+  [ -f "$s" ] && cp "$s" "$DST/scalable/places/$name"
+done
+
 # Recolor regular .svg files only (symlinks resolve to recolored targets).
-# Only the derived categories are walked; places/ is never visited so the
-# hand-made amber non-folder icons and the inherited char-white folders
-# both stay untouched.
+# The derived categories are walked in full; places/ is walked too but only
+# the folder.svg/inode-directory.svg files just copied above ever match
+# (the hand-made places/ icons use literal hex fills already, not
+# ColorScheme-Text/currentColor, so this substitution is a no-op on them).
 python3 - "$DST" <<'PYEOF'
 import os, re, sys
 root = sys.argv[1]
 cats = ['actions','apps','devices','emblems','mimetypes','panel','status',
         'scalable-max-32']
+places_only = {'folder.svg', 'inode-directory.svg'}
 subs = [
     (re.compile(r'(\.ColorScheme-Text\s*\{\s*color:\s*)[^;}]+', re.I), r'\g<1>#d4a843'),
     (re.compile(r'(\.ColorScheme-Highlight\s*\{\s*color:\s*)[^;}]+', re.I), r'\g<1>#ffd700'),
@@ -42,6 +72,10 @@ targets = []
 for cat in cats:
     for dirpath, _, files in os.walk(os.path.join(root, cat)):
         for name in files:
+            targets.append(os.path.join(dirpath, name))
+for dirpath, _, files in os.walk(os.path.join(root, 'places')):
+    for name in files:
+        if name in places_only:
             targets.append(os.path.join(dirpath, name))
 n = 0
 for p in targets:
