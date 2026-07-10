@@ -1,25 +1,39 @@
 # Dependencias mínimas para el theming de Imperator
 
-Reescrito el 2026-07-09 tras verificar el sistema en vivo. La versión anterior de
-este documento (2026-07-06) asumía un bridge KDE Frameworks (`kde-gtk-config`,
-`kded6`, `plasma-kactivitymanagerd`, `plasma-integration`) que **ya no está
-instalado ni corriendo en este sistema** — confirmado con `pacman -Qi` (paquetes
-no encontrados) y `ps aux` (ningún proceso `kded*`/`kde-gtk-config`). El propio
-`niri/environment.kdl` documenta por qué en su comentario junto a
-`QT_QPA_PLATFORMTHEME`: `plasma-integration` arrastra `plasma-workspace`
-completo como dependencia dura en CachyOS — exactamente lo que este entorno
-minimalista evita. `qt6ct` es la ruta activa, no un fallback dormido.
+Reescrito el 2026-07-09 (segunda vez, mismo día) tras un ciclo completo de
+verificación en vivo. La primera reescritura de hoy asumía que `qt6ct` solo
+(sin `plasma-integration`) bastaba para themear todo Qt6, incluyendo Dolphin.
+**Falso, verificado en vivo**: `qt6ct` themea correctamente su propia ventana
+y apps Qt6 no-KF6 (confirmado con CopyQ), pero las apps KDE Frameworks 6
+(Dolphin, Filelight...) leen `kdeglobals` vía `KColorSchemeManager`, un
+mecanismo que solo pinta correctamente bajo el `QPlatformTheme` real de KDE
+— no bajo `qt6ct`, sin importar `style=`/`custom_palette=`. Confirmado
+externamente: es un problema documentado de `qt6ct` vainilla con apps KF6
+fuera de una sesión Plasma (ver hilos de Arch Forums / el paquete
+`qt6ct-kde`, que existe específicamente para parchear este gap).
 
-## Arquitectura real (sin daemons KDE)
+La solución no fue una AUR de terceros sino corregir una asunción falsa:
+`plasma-integration` **no** arrastra `plasma-workspace` en la versión
+empaquetada actual (6.7.2-1.1) — son 143 KiB, sin `kwin`/`plasmashell`.
+Esa era la razón original (2026-07-06/07) para excluirlo, y ya no aplica.
+`QT_QPA_PLATFORMTHEME` es ahora `kde`, no `qt6ct`.
 
-Niri no tiene theming propio para apps GTK/Qt. En este setup ese trabajo lo hace,
-en su totalidad, configuración estática desplegada por symlink — **no** un daemon
-en segundo plano sincronizando nada en vivo:
+## Arquitectura real (sin shell de escritorio KDE)
+
+Niri no tiene theming propio para apps GTK/Qt. Sigue sin haber un daemon en
+segundo plano sincronizando nada en vivo — la diferencia con la versión
+anterior de este documento es solo qué *plugin de plataforma* Qt6 usa:
 
 - **GTK3/GTK4**: `gtk-theme/` (tema instalado en `~/.local/share/themes/Imperator`)
   + `gtk-config/` (`~/.config/gtk-{3,4}.0`) + la variable `GTK_THEME=Imperator`.
   Autocontenido: no importa ningún paquete de tema externo.
-- **Qt6**: `qt6ct/` (`~/.config/qt6ct`) + `QT_QPA_PLATFORMTHEME=qt6ct`.
+- **Qt6**: `plasma-integration` provee el plugin `KDEPlasmaPlatformTheme6.so`,
+  activado vía `QT_QPA_PLATFORMTHEME=kde`. Lee `kdeglobals`
+  (`~/.config/kdeglobals`, symlink-adjacent vía `[General] ColorScheme=`
+  apuntando a `~/.local/share/color-schemes/ImperatorDark.colors`) para
+  paleta, y `[Icons] Theme=Imperator` para iconos. `qt6ct/` se mantiene como
+  fallback dormido (ver abajo) para el caso de que `QT_QPA_PLATFORMTHEME`
+  vuelva a cambiar.
 - **XWayland/X11**: `xsettingsd` propaga los mismos valores vía el protocolo
   XSETTINGS — es el único demonio de fondo real que este pipeline necesita.
 
@@ -29,39 +43,49 @@ en segundo plano sincronizando nada en vivo:
 |---|---|---|
 | `gtk3`, `gtk4` | Runtime GTK | Ya traen Adwaita compilado (GResource); no se usa como base del tema, Imperator es autocontenido |
 | `qt6-base` | Runtime Qt6 | — |
-| `qt6ct` | Lee `qt6ct/qt6ct.conf` cuando `QT_QPA_PLATFORMTHEME=qt6ct` | Confirmado instalado y activo |
+| `plasma-integration` | Plugin `QT_QPA_PLATFORMTHEME=kde`; aplica `kdeglobals` (paleta + iconos) a toda app Qt6, no solo KF6 | Añadido el 2026-07-09 (segunda vuelta): es la única vía verificada que themea Dolphin/Filelight correctamente. 143 KiB, sin `plasma-workspace`/`kwin`/`plasmashell`. Trae `xdg-desktop-portal-kde` como dependencia dura (ver nota abajo) |
 | `xsettingsd` | Propaga tema/cursor/DPI a clientes XWayland | Lanzado desde `niri/autostart.kdl` |
-| `xdg-desktop-portal` + `xdg-desktop-portal-gtk` | File pickers y otros diálogos del portal | Confirmados corriendo; no hay `-kde` compitiendo |
+| `xdg-desktop-portal` + `xdg-desktop-portal-gtk` | File pickers y otros diálogos del portal | Backend activo confirmado por `niri-portals.conf`; `xdg-desktop-portal-kde` ahora también está instalado (dependencia de `plasma-integration`) pero no es el backend preferido para ninguna interfaz — coexisten, se resuelven por interfaz, no por instalación |
 | `char-white` (AUR) | Icon theme base heredado (`Inherits=`) | Provee todo lo que Imperator no recolorea a mano, incluyendo los iconos de carpeta |
 | `breeze-icons` | Fallback secundario de iconos (`Inherits=...,breeze-dark,hicolor`) | — |
 | `breeze-cursors` (o el paquete de cursor elegido) | Cursor del sistema | Configurado en `xsettingsd.conf`/`settings.ini`, no relacionado con el theming de widgets |
-| `breeze` | QStyle de Qt6 (`qt6ct.conf` → `style=breeze`) | Añadido el 2026-07-09: las apps KDE Frameworks 6 (Dolphin, Filelight...) aplican su paleta vía `KColorSchemeManager`, que solo pinta correctamente con un QStyle que sepa leer `kdeglobals` de forma nativa. El hack anterior (`style=Fusion` + paleta custom de `qt6ct` + `imperator.qss`) dejaba toda la ventana en blanco/claro pese a que `kdeglobals` y el entorno estaban correctos — verificado en vivo. **No** es `plasma-integration`: solo el plugin de estilo, sin `plasma-workspace` ni daemons. |
+| `breeze` | QStyle de Qt6 | Sigue instalado desde el intento con `qt6ct`; `plasma-integration` también lo usa como estilo por defecto para pintar los widgets con la paleta de `kdeglobals` |
 | `gnome-keyring` | Backend de secretos del portal | — |
 
 ## Explícitamente NO necesario (y no instalado en este sistema)
 
 | Paquete | Por qué se descartó |
 |---|---|
-| `plasma-integration` | Arrastra `plasma-workspace` como dependencia dura; su única función (habilitar `QT_QPA_PLATFORMTHEME=kde`) la cubre `qt6ct` sin esa carga |
 | `kde-gtk-config`, `kded`/`kded6` | Su función (sincronizar `kdeglobals` → GTK en vivo) no aplica: no hay sesión Plasma cuyo `kdeglobals` sincronizar; el tema GTK se despliega estático por symlink |
 | `plasma-kactivitymanagerd` | Servicio de actividades de Plasma Shell; sin Plasma Shell corriendo, no cumple ninguna función |
-| `xdg-desktop-portal-kde` | Backend de portal KDE; el backend activo es `xdg-desktop-portal-gtk` |
-| `plasma-desktop`, `plasma-workspace`, `kwin`, `plasmashell`, `systemsettings` | Desktop shell completo — Niri reemplaza toda esta capa |
-| Kvantum | Sin motor de estilo Qt adicional: `breeze` (ver tabla de imprescindibles) ya cubre el theming nativo de KF6 sin una pieza móvil más |
+| `plasma-desktop`, `plasma-workspace`, `kwin`, `plasmashell`, `systemsettings` | Desktop shell completo — Niri reemplaza toda esta capa. **No** son dependencias de `plasma-integration`, confirmado con `pacman -Si` |
+| Kvantum | Sin motor de estilo Qt adicional: `breeze` (vía `plasma-integration`) ya cubre el theming nativo de KF6 sin una pieza móvil más |
 | `qt5ct` | Sin apps Qt5 activas identificadas en este sistema; `Trolltech.conf` queda como fallback de costo cero para el puñado de apps legacy que puedan leerlo directamente |
+| `qt6ct-kde` (AUR) | Alternativa descartada por decisión explícita de evitar paquetes AUR de terceros para esto — `plasma-integration` (oficial, en repos) resuelve el mismo problema sin ese costo |
 
 ## Checklist de verificación (sin daemons que consultar)
 
 ```sh
 # 1. Las variables de entorno llegan a la sesión
-echo $GTK_THEME $QT_QPA_PLATFORMTHEME   # Imperator qt6ct
+echo $GTK_THEME $QT_QPA_PLATFORMTHEME   # Imperator kde
 
-# 2. Los symlinks de despliegue existen y apuntan al repo
+# 2. El plugin de plataforma correcto está instalado
+find /usr/lib/qt6/plugins/platformthemes -iname '*kde*'   # KDEPlasmaPlatformTheme6.so
+
+# 3. Un proceso Qt6 real (no qt6ct) carga ese plugin, no libqt6ct.so
+PID=$(pgrep -x dolphin | head -1)
+grep -o '/usr/lib/qt6/plugins/platformthemes/[^ ]*\.so' /proc/$PID/maps
+
+# 4. Los symlinks de despliegue existen y apuntan al repo
 readlink -f ~/.local/share/themes/Imperator
 readlink -f ~/.local/share/icons/Imperator
-readlink -f ~/.config/qt6ct
+readlink -f ~/.local/share/color-schemes/ImperatorDark.colors
 
-# 3. El CSS de GTK parsea sin errores (no requiere GUI)
+# 5. kdeglobals tiene el color scheme e iconos correctos
+kreadconfig6 --file kdeglobals --group General --key ColorScheme   # ImperatorDark
+kreadconfig6 --file kdeglobals --group Icons --key Theme           # Imperator
+
+# 6. El CSS de GTK parsea sin errores (no requiere GUI)
 python3 -c "
 import gi; gi.require_version('Gtk','3.0')
 from gi.repository import Gtk
@@ -71,13 +95,9 @@ p.load_from_path('$HOME/.local/share/themes/Imperator/gtk-3.0/gtk.css')
 print('ok')
 "
 
-# 4. El portal activo es gtk, no kde
-cat /usr/share/xdg-desktop-portal/niri-portals.conf 2>/dev/null || \
-  cat /etc/xdg/xdg-desktop-portal/niri-portals.conf 2>/dev/null
-
-# 5. Ningún daemon KDE sobrante corriendo (no debería haber ninguno)
-pgrep -a -f "kded|kde-gtk-config|plasma-kactivitymanagerd"   # sin salida
+# 7. Ningún daemon KDE de shell corriendo (no debería haber ninguno)
+pgrep -a -f "kwin|plasmashell|plasma-kactivitymanagerd"   # sin salida
 ```
 
-Si los 5 checks pasan, el pipeline de theming está completo sin ningún paquete
+Si los 7 checks pasan, el pipeline de theming está completo sin ningún paquete
 de la tabla "explícitamente no necesario".
