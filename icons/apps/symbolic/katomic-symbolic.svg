@@ -48,5 +48,5 @@
    <stop offset="100%" style="stop-color: #0f83ae; stop-opacity:1"/>
   </linearGradient>
  </defs>
- <rect fill="currentColor" class="ColorScheme-Text" width="16" height="16" x="-16" y="0" rx="16" ry="16" transform="rotate(-90)"/>
+ <rect fill="#d4a843" class="ColorScheme-Text" width="16" height="16" x="-16" y="0" rx="16" ry="16" transform="rotate(-90)"/>
 </svg>

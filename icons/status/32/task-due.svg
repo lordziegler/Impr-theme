@@ -66,14 +66,14 @@
   </linearGradient>
  </defs>
  <rect fill="#1e1e1e" opacity="0.2" width="26" height="24" x="-31" y="-28" rx="2" ry="2" transform="matrix(0,-1,-1,0,0,0)"/>
- <rect fill="url(#arrongin)" width="26" height="24" x="-30" y="-28" rx="2" ry="2" transform="matrix(0,-1,-1,0,0,0)"/>
- <path fill="currentColor" class="ColorScheme-Text" opacity="0.2" d="m 6,4 c -1.108,0 -2,0.892 -2,2 v 1 c 0,-1.108 0.892,-2 2,-2 h 20 c 1.108,0 2,0.892 2,2 v -1 c 0,-1.108 -0.892,-2 -2,-2 z"/>
- <rect fill="currentColor" class="ColorScheme-Text" width="18" height="20" x="7" y="7"/>
- <path fill="url(#oomox)" d="m 16,0 c -1.662,0 -3,1.338 -3,3 v 2 h -2 c -0.554,0 -1,0.446 -1,1 v 3 h 12 v -3 c 0,-0.554 -0.446,-1 -1,-1 h -2 v -2 c 0,-1.662 -1.338,-3 -3,-3 z"/>
+ <rect fill="#d4a843" width="26" height="24" x="-30" y="-28" rx="2" ry="2" transform="matrix(0,-1,-1,0,0,0)"/>
+ <path fill="#d4a843" class="ColorScheme-Text" opacity="0.2" d="m 6,4 c -1.108,0 -2,0.892 -2,2 v 1 c 0,-1.108 0.892,-2 2,-2 h 20 c 1.108,0 2,0.892 2,2 v -1 c 0,-1.108 -0.892,-2 -2,-2 z"/>
+ <rect fill="#d4a843" class="ColorScheme-Text" width="18" height="20" x="7" y="7"/>
+ <path fill="#d4a843" d="m 16,0 c -1.662,0 -3,1.338 -3,3 v 2 h -2 c -0.554,0 -1,0.446 -1,1 v 3 h 12 v -3 c 0,-0.554 -0.446,-1 -1,-1 h -2 v -2 c 0,-1.662 -1.338,-3 -3,-3 z"/>
  <circle fill="#1e1e1e" opacity="0.2" cx="16" cy="4" r="2"/>
- <circle fill="currentColor" class="ColorScheme-Text" cx="16" cy="3" r="2"/>
- <path fill="currentColor" class="ColorScheme-Text" opacity="0.2" d="m 16,0 c -1.662,0 -3,1.338 -3,3 v 1 c 0,-1.662 1.338,-3 3,-3 1.662,0 3,1.338 3,3 v -1 c 0,-1.662 -1.338,-3 -3,-3 z m -5,5 c -0.554,0 -1,0.446 -1,1 v 1 c 0,-0.554 0.446,-1 1,-1 h 2 v -1 z m 8,0 v 1 h 2 c 0.554,0 1,0.446 1,1 v -1 c 0,-0.554 -0.446,-1 -1,-1 z"/>
- <path fill="url(#oomox)" d="m 10,8 v 1 h 8 4 v -1 z"/>
- <path fill="url(#redcarbon)" d="m 17.0003,12 v 8 h -2 v -8 z m -3e-4,10 v 2 h -2 v -2 z"/>
+ <circle fill="#d4a843" class="ColorScheme-Text" cx="16" cy="3" r="2"/>
+ <path fill="#d4a843" class="ColorScheme-Text" opacity="0.2" d="m 16,0 c -1.662,0 -3,1.338 -3,3 v 1 c 0,-1.662 1.338,-3 3,-3 1.662,0 3,1.338 3,3 v -1 c 0,-1.662 -1.338,-3 -3,-3 z m -5,5 c -0.554,0 -1,0.446 -1,1 v 1 c 0,-0.554 0.446,-1 1,-1 h 2 v -1 z m 8,0 v 1 h 2 c 0.554,0 1,0.446 1,1 v -1 c 0,-0.554 -0.446,-1 -1,-1 z"/>
+ <path fill="#d4a843" d="m 10,8 v 1 h 8 4 v -1 z"/>
+ <path fill="#d4a843" d="m 17.0003,12 v 8 h -2 v -8 z m -3e-4,10 v 2 h -2 v -2 z"/>
  <rect fill="#1e1e1e" opacity="0.2" width="18" height="1" x="7" y="27"/>
 </svg>

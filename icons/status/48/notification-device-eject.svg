@@ -87,9 +87,9 @@
    <stop id="stop80" offset="100%" stop-color="#2e3842"/>
   </linearGradient>
  </defs>
- <rect fill="currentColor" class="ColorScheme-Text" width="40" height="32" x="-44" y="-40" rx="2" ry="2" transform="matrix(0,-1,-1,0,0,0)"/>
+ <rect fill="#d4a843" class="ColorScheme-Text" width="40" height="32" x="-44" y="-40" rx="2" ry="2" transform="matrix(0,-1,-1,0,0,0)"/>
  <path fill="#d4a843" opacity=".1" d="m10 4c-1.108 0-2 0.892-2 2v1c0-1.108 0.892-2 2-2h28c1.108 0 2 0.892 2 2v-1c0-1.108-0.892-2-2-2h-28z"/>
  <path opacity=".2" d="m10 45c-1.108 0-2-0.892-2-2v-1c0 1.108 0.892 2 2 2h28c1.108 0 2-0.892 2-2v1c0 1.108-0.892 2-2 2h-28z"/>
  <path fill="#d4a843" opacity=".1" d="m16 25h16v3h-16zm8-12 8 9h-16z"/>
- <path fill="url(#squircle)" d="m16 24h16v3h-16zm8-12 8 9h-16z"/>
+ <path fill="#d4a843" d="m16 24h16v3h-16zm8-12 8 9h-16z"/>
 </svg>

@@ -57,7 +57,7 @@
    <stop offset="100%"  stop-color= "#0f83ae" stop-opacity="1"/>
   </linearGradient>
  </defs>
- <path style="fill:none;stroke:currentColor;stroke-width:2" class="ColorScheme-Text" d="M 13,3 H 6 C 6,3 4,3 4,5.5 4,8 6,8 6,8 h 4 c 0,0 2,0 2,2.5 0,2.5 -2,2.51817 -2,2.51817 L 3,12.98183"/>
- <circle fill="currentColor" class="ColorScheme-Text" cx="12" cy="3" r="3"/>
- <circle cx="4" cy="13" r="3" fill="currentColor" class="ColorScheme-Text"/>
+ <path style="fill:none;stroke:#d4a843;stroke-width:2" class="ColorScheme-Text" d="M 13,3 H 6 C 6,3 4,3 4,5.5 4,8 6,8 6,8 h 4 c 0,0 2,0 2,2.5 0,2.5 -2,2.51817 -2,2.51817 L 3,12.98183"/>
+ <circle fill="#d4a843" class="ColorScheme-Text" cx="12" cy="3" r="3"/>
+ <circle cx="4" cy="13" r="3" fill="#d4a843" class="ColorScheme-Text"/>
 </svg>

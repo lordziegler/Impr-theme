@@ -61,7 +61,7 @@
   </linearGradient>
 </defs>
  <g transform="matrix(1,0,0,-1,0,48)">
-  <circle fill="url(#carbon)" cx="24" cy="24" r="20"/>
+  <circle fill="#d4a843" cx="24" cy="24" r="20"/>
   <circle fill="#ececec" cx="24" cy="36" r="2"/>
   <path fill="#ececec" fill-rule="evenodd" d="m 22,31 4,0 0,-20 -4,0 z"/>
  </g>

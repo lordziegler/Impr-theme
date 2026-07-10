@@ -58,7 +58,7 @@
   </linearGradient>
  </defs>
  <g transform="translate(0,-1036.3622)">
-  <rect fill="url(#aurora)" width="16" height="16" x="-1052.36" y="-16" rx=".8" ry=".8" transform="matrix(0,-1,-1,0,0,0)"/>
+  <rect fill="#d4a843" width="16" height="16" x="-1052.36" y="-16" rx=".8" ry=".8" transform="matrix(0,-1,-1,0,0,0)"/>
   <path fill="#efefef" d="m 12.900392,1039.8778 -5.6582045,5.6563 -2.828125,-2.8281 L 3,1044.12 l 2.828125,2.8281 1.4140625,1.4141 1.4140625,-1.4141 5.658203,-5.6562 -1.414061,-1.4141 z"/>
  </g>
 </svg>

@@ -271,7 +271,17 @@ apply_live() {
 
   apply_colorscheme
 
-  # Refresh icon caches so running/relaunched apps see the folder change.
+  # Regenerate the icon cache after any icon change. This is required, not
+  # optional: verified live 2026-07-09 that fuzzel (unlike GTK's own
+  # IconTheme, which tolerates a missing/stale cache by rescanning the
+  # directory) does NOT fall back to a live directory scan when
+  # icon-theme.cache is absent - it silently treats the whole theme as
+  # unusable and falls through Inherits= to char-white's unrecolored
+  # originals for every icon. An earlier version of this script deleted the
+  # cache instead, based on a misread of `strings | grep` output against the
+  # binary cache format (a hash table with an offset-addressed string pool,
+  # not necessarily null-terminated the way `strings` assumes) that looked
+  # like missing entries but wasn't actually evidence of corruption.
   command -v gtk-update-icon-cache >/dev/null 2>&1 \
     && gtk-update-icon-cache -f -t "$REPO/icons" >/dev/null 2>&1 || true
   command -v kbuildsycoca6 >/dev/null 2>&1 && { kbuildsycoca6 >/dev/null 2>&1 && info "rebuilt KDE sycoca cache"; } || true

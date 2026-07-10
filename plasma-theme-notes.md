@@ -46,8 +46,12 @@ Aurorae is the exception: it cannot read the color scheme, so
 
 Then in System Settings: Colors -> Imperator Dark; Plasma Style ->
 Imperator; Window Decorations -> Imperator; Icons -> Imperator.
-Optionally: `gtk-update-icon-cache ~/.local/share/icons/Imperator` (safe
-to skip; the cache is optional).
+Run `gtk-update-icon-cache -f -t ~/.local/share/icons/Imperator` after any
+icon change (already done automatically by `tools/build-icons.sh`). Not
+optional: verified live 2026-07-09 that fuzzel treats a theme with no cache
+as entirely unusable and falls through `Inherits=` to char-white's
+unrecolored originals for every icon - it does not rescan the directory the
+way GTK's own `IconTheme` does.
 
 ## Test checklist
 

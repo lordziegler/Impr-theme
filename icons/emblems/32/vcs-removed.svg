@@ -61,7 +61,7 @@
   </linearGradient>
 </defs>
  <g transform="scale(2)">
-  <circle fill="url(#cyberturquoise)" cx="8" cy="8" r="7"/>
+  <circle fill="#d4a843" cx="8" cy="8" r="7"/>
   <rect fill="#ececec" width="2" height="10" x="7" y="-13" transform="rotate(90)"/>
  </g>
 </svg>

@@ -61,7 +61,7 @@
   </linearGradient>
 </defs>
  <g transform="translate(-1,1)">
-  <circle fill="url(#carbon)" cx="12" cy="10" r="10"/>
+  <circle fill="#d4a843" cx="12" cy="10" r="10"/>
   <g transform="matrix(0.70710678,0.70710678,-0.70710678,0.70710678,12,-6.9705627)">
    <rect fill="#ececec" width="2" height="14" x="-13" y="5" transform="matrix(0,-1,1,0,0,0)"/>
    <rect fill="#ececec" width="2" height="14" x="11" y="5"/>

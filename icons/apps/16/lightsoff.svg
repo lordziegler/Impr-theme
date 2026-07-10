@@ -48,8 +48,8 @@
    <stop offset="100%" style="stop-color: #0f83ae; stop-opacity:1"/>
   </linearGradient>
  </defs>
- <rect fill="currentColor" class="ColorScheme-Text" fill-opacity="0.4" width="7.385" height="7.385" x="0" y="0" rx="1.269" ry="1.269"/>
- <rect fill="currentColor" class="ColorScheme-Text" fill-opacity="0.4" width="7.385" height="7.385" x="8.62" y="8.62" rx="1.269" ry="1.269"/>
- <rect fill="currentColor" class="ColorScheme-Text" fill-opacity="1.0" width="7.385" height="7.385" x="8.62" y="0" rx="1.269" ry="1.269"/>
- <rect fill="currentColor" class="ColorScheme-Text" fill-opacity="1.0" width="7.385" height="7.385" x="0" y="8.62" rx="1.269" ry="1.269"/>
+ <rect fill="#d4a843" class="ColorScheme-Text" fill-opacity="0.4" width="7.385" height="7.385" x="0" y="0" rx="1.269" ry="1.269"/>
+ <rect fill="#d4a843" class="ColorScheme-Text" fill-opacity="0.4" width="7.385" height="7.385" x="8.62" y="8.62" rx="1.269" ry="1.269"/>
+ <rect fill="#d4a843" class="ColorScheme-Text" fill-opacity="1.0" width="7.385" height="7.385" x="8.62" y="0" rx="1.269" ry="1.269"/>
+ <rect fill="#d4a843" class="ColorScheme-Text" fill-opacity="1.0" width="7.385" height="7.385" x="0" y="8.62" rx="1.269" ry="1.269"/>
 </svg>

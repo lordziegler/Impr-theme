@@ -57,16 +57,16 @@
    <stop offset="100%"  stop-color= "#0f83ae" stop-opacity="1"/>
   </linearGradient>
  </defs>
- <rect fill="currentColor" class="ColorScheme-Text" width="7" height="2" x="3" y="17" rx=".538" ry=".5"/>
- <rect fill="currentColor" class="ColorScheme-Text" opacity="0.3" width="7" height="2" x="3" y="15" rx=".538" ry=".5"/>
- <rect fill="currentColor" class="ColorScheme-Text" width="7" height="2" x="3" y="13" rx=".538" ry=".5"/>
- <rect fill="currentColor" class="ColorScheme-Text" opacity="0.3" width="7" height="2" x="3" y="11" rx=".538" ry=".5"/>
- <rect fill="currentColor" class="ColorScheme-Text" width="7" height="2" x="3" y="9" rx=".538" ry=".5"/>
- <rect fill="currentColor" class="ColorScheme-Text" opacity="0.3" width="7" height="2" x="3" y="7" rx=".538" ry=".5"/>
- <rect fill="currentColor" class="ColorScheme-Text" width="7" height="2" x="3" y="5" rx=".538" ry=".5"/>
- <rect fill="currentColor" class="ColorScheme-Text" opacity="0.3" width="7" height="2" x="3" y="3" rx=".538" ry=".5"/>
- <rect fill="currentColor" class="ColorScheme-Text" opacity="0.3" width="7" height="2" x="12" y="17" rx=".538" ry=".5"/>
- <rect fill="currentColor" class="ColorScheme-Text" width="7" height="2" x="12" y="15" rx=".538" ry=".5"/>
- <rect fill="currentColor" class="ColorScheme-Text" opacity="0.3" width="7" height="2" x="12" y="13" rx=".538" ry=".5"/>
- <rect fill="currentColor" class="ColorScheme-Text" width="7" height="2" x="12" y="11" rx=".538" ry=".5"/>
+ <rect fill="#d4a843" class="ColorScheme-Text" width="7" height="2" x="3" y="17" rx=".538" ry=".5"/>
+ <rect fill="#d4a843" class="ColorScheme-Text" opacity="0.3" width="7" height="2" x="3" y="15" rx=".538" ry=".5"/>
+ <rect fill="#d4a843" class="ColorScheme-Text" width="7" height="2" x="3" y="13" rx=".538" ry=".5"/>
+ <rect fill="#d4a843" class="ColorScheme-Text" opacity="0.3" width="7" height="2" x="3" y="11" rx=".538" ry=".5"/>
+ <rect fill="#d4a843" class="ColorScheme-Text" width="7" height="2" x="3" y="9" rx=".538" ry=".5"/>
+ <rect fill="#d4a843" class="ColorScheme-Text" opacity="0.3" width="7" height="2" x="3" y="7" rx=".538" ry=".5"/>
+ <rect fill="#d4a843" class="ColorScheme-Text" width="7" height="2" x="3" y="5" rx=".538" ry=".5"/>
+ <rect fill="#d4a843" class="ColorScheme-Text" opacity="0.3" width="7" height="2" x="3" y="3" rx=".538" ry=".5"/>
+ <rect fill="#d4a843" class="ColorScheme-Text" opacity="0.3" width="7" height="2" x="12" y="17" rx=".538" ry=".5"/>
+ <rect fill="#d4a843" class="ColorScheme-Text" width="7" height="2" x="12" y="15" rx=".538" ry=".5"/>
+ <rect fill="#d4a843" class="ColorScheme-Text" opacity="0.3" width="7" height="2" x="12" y="13" rx=".538" ry=".5"/>
+ <rect fill="#d4a843" class="ColorScheme-Text" width="7" height="2" x="12" y="11" rx=".538" ry=".5"/>
 </svg>

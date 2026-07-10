@@ -49,9 +49,9 @@
   </linearGradient>
  </defs>
  <g transform="matrix(0.37800931,0,0,0.37792004,-4.7251163,-90.999364)">
-  <rect fill="currentColor" class="ColorScheme-Text" width="21.167" height="21.167" x="12.5" y="261.96" rx="3.024" ry="3.024"/>
-  <rect fill="currentColor" class="ColorScheme-Text" width="21.167" height="21.167" x="33.66" y="240.79" rx="3.024" ry="3.024"/>
-  <rect fill="currentColor" class="ColorScheme-Text" width="12.095" height="12.095" x="17.54" y="245.83" rx="1.512" ry="1.512"/>
-  <rect fill="currentColor" class="ColorScheme-Text" width="12.095" height="12.095" x="37.7" y="265.99" rx="1.512" ry="1.512"/>
+  <rect fill="#d4a843" class="ColorScheme-Text" width="21.167" height="21.167" x="12.5" y="261.96" rx="3.024" ry="3.024"/>
+  <rect fill="#d4a843" class="ColorScheme-Text" width="21.167" height="21.167" x="33.66" y="240.79" rx="3.024" ry="3.024"/>
+  <rect fill="#d4a843" class="ColorScheme-Text" width="12.095" height="12.095" x="17.54" y="245.83" rx="1.512" ry="1.512"/>
+  <rect fill="#d4a843" class="ColorScheme-Text" width="12.095" height="12.095" x="37.7" y="265.99" rx="1.512" ry="1.512"/>
  </g>
 </svg>

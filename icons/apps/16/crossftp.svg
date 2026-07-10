@@ -48,5 +48,5 @@
    <stop offset="100%" style="stop-color: #0f83ae; stop-opacity:1"/>
   </linearGradient>
  </defs>
- <path fill="currentColor" class="ColorScheme-Text" d="M 0,12.344005 11.54339,10.856925 9.82876,8.799835 16,3.655995 4.45661,5.143065 l 1.71463,2.0571 z"/>
+ <path fill="#d4a843" class="ColorScheme-Text" d="M 0,12.344005 11.54339,10.856925 9.82876,8.799835 16,3.655995 4.45661,5.143065 l 1.71463,2.0571 z"/>
 </svg>

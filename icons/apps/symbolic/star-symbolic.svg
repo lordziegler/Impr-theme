@@ -48,6 +48,6 @@
    <stop offset="100%" style="stop-color: #0f83ae; stop-opacity:1"/>
   </linearGradient>
  </defs>
- <rect fill="currentColor" class="ColorScheme-Text" width="4.625" height="3.594" x="17.09" y="-.09" transform="matrix(1,0,0,1,0,0)"/>
- <path fill="currentColor" class="ColorScheme-Text" d="M 8 15 C 7.28 15 6.169 10.848 5.66 10.34 C 5.151 9.831 1 8.72 1 8 C 1 7.28 5.151 6.169 5.66 5.66 C 6.169 5.151 7.28 1 8 1 C 8.72 1 9.831 5.151 10.34 5.66 C 10.849 6.169 15 7.28 15 8 C 15 8.72 10.849 9.831 10.34 10.34 C 9.831 10.849 8.72 15 8 15 L 8 15 Z"/>
+ <rect fill="#d4a843" class="ColorScheme-Text" width="4.625" height="3.594" x="17.09" y="-.09" transform="matrix(1,0,0,1,0,0)"/>
+ <path fill="#d4a843" class="ColorScheme-Text" d="M 8 15 C 7.28 15 6.169 10.848 5.66 10.34 C 5.151 9.831 1 8.72 1 8 C 1 7.28 5.151 6.169 5.66 5.66 C 6.169 5.151 7.28 1 8 1 C 8.72 1 9.831 5.151 10.34 5.66 C 10.849 6.169 15 7.28 15 8 C 15 8.72 10.849 9.831 10.34 10.34 C 9.831 10.849 8.72 15 8 15 L 8 15 Z"/>
 </svg>

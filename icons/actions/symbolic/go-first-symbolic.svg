@@ -57,6 +57,6 @@
    <stop offset="100%"  stop-color= "#0f83ae" stop-opacity="1"/>
   </linearGradient>
  </defs>
- <path fill="currentColor" class="ColorScheme-Text" d="M 11,14 12.38,12.63 8.75,9 H 16 V 7 H 8.75 L 12.38,3.37 11,2 5,8 Z"/>
- <path fill="currentColor" class="ColorScheme-Text" d="M 4,8 A 2,2 0 0 1 2,10 2,2 0 0 1 0,8 2,2 0 0 1 2,6 2,2 0 0 1 4,8 Z"/>
+ <path fill="#d4a843" class="ColorScheme-Text" d="M 11,14 12.38,12.63 8.75,9 H 16 V 7 H 8.75 L 12.38,3.37 11,2 5,8 Z"/>
+ <path fill="#d4a843" class="ColorScheme-Text" d="M 4,8 A 2,2 0 0 1 2,10 2,2 0 0 1 0,8 2,2 0 0 1 2,6 2,2 0 0 1 4,8 Z"/>
 </svg>

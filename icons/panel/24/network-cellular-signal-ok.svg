@@ -49,7 +49,7 @@
   </linearGradient>
  </defs>
  <g transform="translate(-80 -596.36)">
-  <path fill="currentColor" opacity=".35" class="ColorScheme-Text" d="m85 615.37 14-14v14z"/>
-  <path fill="currentColor" class="ColorScheme-Text" d="m93 607.37-8 8h8v-8z"/>
+  <path fill="#d4a843" opacity=".35" class="ColorScheme-Text" d="m85 615.37 14-14v14z"/>
+  <path fill="#d4a843" class="ColorScheme-Text" d="m93 607.37-8 8h8v-8z"/>
  </g>
 </svg>

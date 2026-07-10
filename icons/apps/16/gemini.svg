@@ -48,6 +48,6 @@
    <stop offset="100%" style="stop-color: #0f83ae; stop-opacity:1"/>
   </linearGradient>
  </defs>
- <circle fill="currentColor" class="ColorScheme-Text" cx="8" cy="3.692" r="3.692"/>
- <circle fill="currentColor" class="ColorScheme-Text" cx="8" cy="12.308" r="3.692"/>
+ <circle fill="#d4a843" class="ColorScheme-Text" cx="8" cy="3.692" r="3.692"/>
+ <circle fill="#d4a843" class="ColorScheme-Text" cx="8" cy="12.308" r="3.692"/>
 </svg>

@@ -48,7 +48,7 @@
    <stop offset="100%" style="stop-color: #0f83ae; stop-opacity:1"/>
   </linearGradient>
  </defs>
- <g fill="currentColor" class="ColorScheme-Text" transform="matrix(1.1428571,0,0,1.1428571,-301.71427,164.57142)">
+ <g fill="#d4a843" class="ColorScheme-Text" transform="matrix(1.1428571,0,0,1.1428571,-301.71427,164.57142)">
   <circle cx="266" cy="-132" r="2"/>
   <circle cx="276" cy="-132" r="2"/>
   <circle cx="271" cy="-132" r="2"/>

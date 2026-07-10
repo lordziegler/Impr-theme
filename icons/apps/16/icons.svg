@@ -48,11 +48,11 @@
    <stop offset="100%" style="stop-color: #0f83ae; stop-opacity:1"/>
   </linearGradient>
  </defs>
- <rect fill="currentColor" class="ColorScheme-Text" width="3.294" height="3.294" x="5" y="0" rx=".376" ry=".376"/>
- <rect fill="currentColor" class="ColorScheme-Text" width="3.294" height="3.294" x="5" y="4.24" rx=".376" ry=".376"/>
- <rect fill="currentColor" class="ColorScheme-Text" width="3.294" height="3.294" x="5" y="8.47" rx=".376" ry=".376"/>
- <rect fill="currentColor" class="ColorScheme-Text" width="3.294" height="3.294" x="5" y="12.71" rx=".376" ry=".376"/>
- <rect fill="currentColor" class="ColorScheme-Text" width="3.294" height="3.294" x="9.23" y="4.24" rx=".376" ry=".376"/>
- <rect fill="currentColor" class="ColorScheme-Text" width="3.294" height="3.294" x="9.23" y="8.47" rx=".376" ry=".376"/>
- <rect fill="currentColor" class="ColorScheme-Text" width="3.294" height="3.294" x="9.23" y="12.71" rx=".376" ry=".376"/>
+ <rect fill="#d4a843" class="ColorScheme-Text" width="3.294" height="3.294" x="5" y="0" rx=".376" ry=".376"/>
+ <rect fill="#d4a843" class="ColorScheme-Text" width="3.294" height="3.294" x="5" y="4.24" rx=".376" ry=".376"/>
+ <rect fill="#d4a843" class="ColorScheme-Text" width="3.294" height="3.294" x="5" y="8.47" rx=".376" ry=".376"/>
+ <rect fill="#d4a843" class="ColorScheme-Text" width="3.294" height="3.294" x="5" y="12.71" rx=".376" ry=".376"/>
+ <rect fill="#d4a843" class="ColorScheme-Text" width="3.294" height="3.294" x="9.23" y="4.24" rx=".376" ry=".376"/>
+ <rect fill="#d4a843" class="ColorScheme-Text" width="3.294" height="3.294" x="9.23" y="8.47" rx=".376" ry=".376"/>
+ <rect fill="#d4a843" class="ColorScheme-Text" width="3.294" height="3.294" x="9.23" y="12.71" rx=".376" ry=".376"/>
 </svg>

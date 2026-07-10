@@ -58,7 +58,7 @@
   </linearGradient>
  </defs>
  <g transform="translate(0,-1036.3622)">
-  <rect fill="url(#sunrise)" width="16" height="16" x="-1052.36" y="-16" rx=".8" ry=".8" transform="matrix(0,-1,-1,0,0,0)"/>
+  <rect fill="#d4a843" width="16" height="16" x="-1052.36" y="-16" rx=".8" ry=".8" transform="matrix(0,-1,-1,0,0,0)"/>
   <path fill="#efefef" fill-rule="evenodd" d="m 7,1039.3622 0,6 -2,0 3,4 3,-4 -2,0 0,-6 z"/>
  </g>
 </svg>

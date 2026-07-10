@@ -57,6 +57,6 @@
    <stop offset="100%"  stop-color= "#0f83ae" stop-opacity="1"/>
   </linearGradient>
  </defs>
- <rect fill="currentColor" class="ColorScheme-Text" width="4" height="14" x="9" y="4"/>
- <rect fill="currentColor" class="ColorScheme-Text" width="14" height="4" x="4" y="9"/>
+ <rect fill="#d4a843" class="ColorScheme-Text" width="4" height="14" x="9" y="4"/>
+ <rect fill="#d4a843" class="ColorScheme-Text" width="14" height="4" x="4" y="9"/>
 </svg>

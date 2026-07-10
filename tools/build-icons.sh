@@ -111,25 +111,63 @@ subs = [
     (re.compile(r'#329db6', re.I), '#5b8da8'),
     (re.compile(r'#5294e2', re.I), '#5b8da8'),
 ]
+# char-white bundles decorative named gradients (cyberblue, lemon, redcarbon,
+# arrongin, aurora...) as the VISIBLE fill/stroke on ~142 icons across
+# status/devices/emblems/panel/etc - none of them caught by the literal-hex
+# subs above since the gradient stop colors vary per icon. Found live
+# 2026-07-09 via a still-blue Bluetooth tray icon in fuzzel despite the rest
+# of the icon already having a correctly-amber ColorScheme-Text block sitting
+# unused right next to it. Flattened to solid amber unconditionally (user
+# call: consistency over keeping battery/dialog/vcs/package status colors
+# semantic) - EXCEPT actions/, whose only gradient users are the legitimate
+# per-file color-tag pickers (flag-red/blue/green/yellow,
+# colors-chromared/blue/green), which must stay their real color to be
+# usable as a color picker at all.
+GRADIENT_FILL_RX = re.compile(r'''(fill|stroke)=(["'])url\(#[^)]*\)\2''')
+# fill/stroke="currentColor" paired with class="ColorScheme-Text"/"-Highlight"
+# is the standard KDE icon recoloring trick: a live KIconEngine substitutes
+# the <style> block's color at render time. This setup has no such daemon by
+# design (see header), so the color is baked as a static value in the
+# <style> block instead - which works for KDE Frameworks 6 apps (Dolphin)
+# because plasma-integration's KColorSchemeManager reads kdeglobals and
+# reinjects the color anyway, but does NOT work for fuzzel: verified live
+# 2026-07-09 that fuzzel's libresvg usage does not resolve currentColor via
+# the <style> block at all (a plain fill="#ff0000" test icon rendered
+# correctly; every real currentColor-based icon did not, across four
+# separate live re-tests). Flatten currentColor to a literal fill value per
+# tag, keyed by whichever ColorScheme class is present on that same tag, so
+# no renderer needs to resolve the indirection at all.
+TAG_RX = re.compile(r'<[a-zA-Z][\w:-]*\b[^>]*>')
+def _flatten_currentcolor(tag):
+    if 'currentColor' not in tag:
+        return tag
+    if 'ColorScheme-Highlight' in tag:
+        return tag.replace('currentColor', '#ffd700')
+    if 'ColorScheme-Text' in tag:
+        return tag.replace('currentColor', '#d4a843')
+    return tag
 targets = []
 for cat in cats:
     for dirpath, _, files in os.walk(os.path.join(dst, cat)):
         for name in files:
-            targets.append(os.path.join(dirpath, name))
+            targets.append((os.path.join(dirpath, name), cat))
 for placesdir in (os.path.join(dst, 'places'), os.path.join(dst, 'scalable', 'places')):
     for dirpath, _, files in os.walk(placesdir):
         for name in files:
             if name in names:
-                targets.append(os.path.join(dirpath, name))
+                targets.append((os.path.join(dirpath, name), 'places'))
 
 n = 0
-for p in targets:
+for p, cat in targets:
     if not p.endswith('.svg') or os.path.islink(p) or not os.path.isfile(p):
         continue
     s = open(p, encoding='utf-8', errors='replace').read()
     s2 = s
     for rx, rep in subs:
         s2 = rx.sub(rep, s2)
+    if cat != 'actions':
+        s2 = GRADIENT_FILL_RX.sub(r'\g<1>=\g<2>#d4a843\g<2>', s2)
+    s2 = TAG_RX.sub(lambda m: _flatten_currentcolor(m.group(0)), s2)
     if s2 != s:
         open(p, 'w', encoding='utf-8').write(s2)
         n += 1
@@ -140,11 +178,29 @@ PYEOF
 python3 - "$DST" <<'PYEOF'
 import os, sys
 root = sys.argv[1]
+# Freedesktop Context= per top-level category, matching char-white's own
+# index.theme convention. Not cosmetic: fuzzel's dir_context_is_allowed()
+# (icon.c) hard-rejects any icon directory whose Context isn't exactly
+# "applications", "apps", or "legacy" (case-insensitive) - including a
+# MISSING Context key, which it treats as reject, not accept. Every
+# directory this script ever generated was missing Context= entirely, so
+# fuzzel discarded 100% of Imperator's directories for every icon lookup
+# and silently fell through Inherits= to char-white (or further, to
+# /usr/share/pixmaps) for every single icon. Found live 2026-07-09 by
+# reading fuzzel's source after four other theories (icon-theme.cache,
+# currentColor, SVG structure) each failed to explain a plain solid-fill
+# test icon still not showing up at all.
+CONTEXT = {
+    'actions': 'Actions', 'apps': 'Applications', 'devices': 'Devices',
+    'emblems': 'Emblems', 'mimetypes': 'MimeTypes', 'panel': 'Applications',
+    'places': 'Places', 'status': 'Status', 'scalable-max-32': 'Status',
+}
 dirs = []
 for cat in sorted(os.listdir(root)):
     catp = os.path.join(root, cat)
     if not os.path.isdir(catp):
         continue
+    context = CONTEXT.get(cat, 'Applications')
     for sub in sorted(os.listdir(catp)):
         subp = os.path.join(catp, sub)
         if not os.path.isdir(subp):
@@ -153,9 +209,9 @@ for cat in sorted(os.listdir(root)):
         base = sub.split('@')[0]
         scale = sub.split('@')[1].rstrip('x') if '@' in sub else None
         if base.isdigit():
-            sec = [f'Size={base}'] + ([f'Scale={scale}'] if scale else []) + ['Type=Fixed']
+            sec = [f'Size={base}'] + ([f'Scale={scale}'] if scale else []) + ['Type=Fixed', f'Context={context}']
         else:  # symbolic / scalable buckets
-            sec = ['Size=16', 'MinSize=8', 'MaxSize=512', 'Type=Scalable']
+            sec = ['Size=16', 'MinSize=8', 'MaxSize=512', 'Type=Scalable', f'Context={context}']
         dirs.append((rel, sec))
     # categories whose icons sit directly in the category dir (e.g. scalable-max-32/status)
 with open(os.path.join(root, 'index.theme'), 'w') as f:
@@ -167,4 +223,10 @@ with open(os.path.join(root, 'index.theme'), 'w') as f:
         f.write(f'[{d}]\n' + '\n'.join(sec) + '\n\n')
 print(f'index.theme: {len(dirs)} directories')
 PYEOF
+
+# fuzzel does not fall back to a live directory scan when icon-theme.cache
+# is missing (unlike GTK's own IconTheme) - without a fresh cache it treats
+# the whole theme as unusable and falls through Inherits= to char-white's
+# unrecolored originals for every icon. Regenerate on every build.
+command -v gtk-update-icon-cache >/dev/null 2>&1 && gtk-update-icon-cache -f -t "$DST" >/dev/null 2>&1
 echo "done"

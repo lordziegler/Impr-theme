@@ -61,7 +61,7 @@
   </linearGradient>
 </defs>
  <g transform="translate(-1,-1)">
-  <circle fill="url(#ubuntu)" cx="12" cy="12" r="10"/>
+  <circle fill="#d4a843" cx="12" cy="12" r="10"/>
   <path fill="#ececec" d="M 10,5 V 13 H 14 V 5 Z M 10,15 V 19 H 14 V 15 Z"/>
  </g>
 </svg>

@@ -60,6 +60,6 @@
    <stop offset="1" stop-color="#6B8CCB"/>
   </linearGradient>
 </defs>
- <circle fill="url(#ubuntu)" cx="24" cy="24" r="20"/>
+ <circle fill="#d4a843" cx="24" cy="24" r="20"/>
  <path fill="#ececec" d="M 21,10 V 28 H 27 V 10 Z M 21,32 V 38 H 27 V 32 Z"/>
 </svg>

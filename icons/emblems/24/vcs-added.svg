@@ -60,6 +60,6 @@
    <stop offset="1" stop-color="#6B8CCB"/>
   </linearGradient>
 </defs>
- <circle fill="url(#goldcarbon)" cx="12" cy="12" r="10"/>
+ <circle fill="#d4a843" cx="12" cy="12" r="10"/>
  <path fill="#ececec" d="M 10,5 V 10 H 5 V 14 H 10 V 19 H 14 V 14 H 19 V 10 H 14 V 5 Z"/>
 </svg>

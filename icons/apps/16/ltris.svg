@@ -48,8 +48,8 @@
    <stop offset="100%" style="stop-color: #0f83ae; stop-opacity:1"/>
   </linearGradient>
  </defs>
- <path fill="currentColor" class="ColorScheme-Text" d="m -13.142853,-4.5714259 h 4.5714285 V 2.3841858e-6 h -4.5714285 z" transform="scale(-1)"/>
- <path fill="currentColor" class="ColorScheme-Text" d="m -7.4285669,-4.5714259 h 4.5714283 V 2.3841858e-6 h -4.5714283 z" transform="scale(-1)"/>
- <path fill="currentColor" class="ColorScheme-Text" d="m -7.4285669,-10.285711 h 4.5714283 v 4.571428 h -4.5714283 z" transform="scale(-1)"/>
- <path fill="currentColor" class="ColorScheme-Text" d="m -7.4285669,-15.999997 h 4.5714283 v 4.571428 h -4.5714283 z" transform="scale(-1)"/>
+ <path fill="#d4a843" class="ColorScheme-Text" d="m -13.142853,-4.5714259 h 4.5714285 V 2.3841858e-6 h -4.5714285 z" transform="scale(-1)"/>
+ <path fill="#d4a843" class="ColorScheme-Text" d="m -7.4285669,-4.5714259 h 4.5714283 V 2.3841858e-6 h -4.5714283 z" transform="scale(-1)"/>
+ <path fill="#d4a843" class="ColorScheme-Text" d="m -7.4285669,-10.285711 h 4.5714283 v 4.571428 h -4.5714283 z" transform="scale(-1)"/>
+ <path fill="#d4a843" class="ColorScheme-Text" d="m -7.4285669,-15.999997 h 4.5714283 v 4.571428 h -4.5714283 z" transform="scale(-1)"/>
 </svg>

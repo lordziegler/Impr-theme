@@ -7,416 +7,504 @@ Directories=actions/16,actions/16@2x,actions/22,actions/22@2x,actions/24,actions
 [actions/16]
 Size=16
 Type=Fixed
+Context=Actions
 
 [actions/16@2x]
 Size=16
 Scale=2
 Type=Fixed
+Context=Actions
 
 [actions/22]
 Size=22
 Type=Fixed
+Context=Actions
 
 [actions/22@2x]
 Size=22
 Scale=2
 Type=Fixed
+Context=Actions
 
 [actions/24]
 Size=24
 Type=Fixed
+Context=Actions
 
 [actions/24@2x]
 Size=24
 Scale=2
 Type=Fixed
+Context=Actions
 
 [actions/symbolic]
 Size=16
 MinSize=8
 MaxSize=512
 Type=Scalable
+Context=Actions
 
 [apps/16]
 Size=16
 Type=Fixed
+Context=Applications
 
 [apps/22]
 Size=22
 Type=Fixed
+Context=Applications
 
 [apps/22@2x]
 Size=22
 Scale=2
 Type=Fixed
+Context=Applications
 
 [apps/24]
 Size=24
 Type=Fixed
+Context=Applications
 
 [apps/24@2x]
 Size=24
 Scale=2
 Type=Fixed
+Context=Applications
 
 [apps/32]
 Size=32
 Type=Fixed
+Context=Applications
 
 [apps/32@2x]
 Size=32
 Scale=2
 Type=Fixed
+Context=Applications
 
 [apps/48]
 Size=48
 Type=Fixed
+Context=Applications
 
 [apps/48@2x]
 Size=48
 Scale=2
 Type=Fixed
+Context=Applications
 
 [apps/scalable]
 Size=16
 MinSize=8
 MaxSize=512
 Type=Scalable
+Context=Applications
 
 [apps/scalable@2x]
 Size=16
 MinSize=8
 MaxSize=512
 Type=Scalable
+Context=Applications
 
 [apps/symbolic]
 Size=16
 MinSize=8
 MaxSize=512
 Type=Scalable
+Context=Applications
 
 [devices/16]
 Size=16
 Type=Fixed
+Context=Devices
 
 [devices/16@2x]
 Size=16
 Scale=2
 Type=Fixed
+Context=Devices
 
 [devices/22]
 Size=22
 Type=Fixed
+Context=Devices
 
 [devices/22@2x]
 Size=22
 Scale=2
 Type=Fixed
+Context=Devices
 
 [devices/24]
 Size=24
 Type=Fixed
+Context=Devices
 
 [devices/24@2x]
 Size=24
 Scale=2
 Type=Fixed
+Context=Devices
 
 [devices/32]
 Size=32
 Type=Fixed
+Context=Devices
 
 [devices/32@2x]
 Size=32
 Scale=2
 Type=Fixed
+Context=Devices
 
 [devices/48]
 Size=48
 Type=Fixed
+Context=Devices
 
 [devices/48@2x]
 Size=48
 Scale=2
 Type=Fixed
+Context=Devices
 
 [devices/scalable]
 Size=16
 MinSize=8
 MaxSize=512
 Type=Scalable
+Context=Devices
 
 [devices/scalable@2x]
 Size=16
 MinSize=8
 MaxSize=512
 Type=Scalable
+Context=Devices
 
 [devices/symbolic]
 Size=16
 MinSize=8
 MaxSize=512
 Type=Scalable
+Context=Devices
 
 [emblems/16]
 Size=16
 Type=Fixed
+Context=Emblems
 
 [emblems/16@2x]
 Size=16
 Scale=2
 Type=Fixed
+Context=Emblems
 
 [emblems/22]
 Size=22
 Type=Fixed
+Context=Emblems
 
 [emblems/22@2x]
 Size=22
 Scale=2
 Type=Fixed
+Context=Emblems
 
 [emblems/24]
 Size=24
 Type=Fixed
+Context=Emblems
 
 [emblems/24@2x]
 Size=24
 Scale=2
 Type=Fixed
+Context=Emblems
 
 [emblems/32]
 Size=32
 Type=Fixed
+Context=Emblems
 
 [emblems/32@2x]
 Size=32
 Scale=2
 Type=Fixed
+Context=Emblems
 
 [emblems/48]
 Size=48
 Type=Fixed
+Context=Emblems
 
 [emblems/48@2x]
 Size=48
 Scale=2
 Type=Fixed
+Context=Emblems
 
 [emblems/symbolic]
 Size=16
 MinSize=8
 MaxSize=512
 Type=Scalable
+Context=Emblems
 
 [mimetypes/16]
 Size=16
 Type=Fixed
+Context=MimeTypes
 
 [mimetypes/16@2x]
 Size=16
 Scale=2
 Type=Fixed
+Context=MimeTypes
 
 [mimetypes/22]
 Size=22
 Type=Fixed
+Context=MimeTypes
 
 [mimetypes/22@2x]
 Size=22
 Scale=2
 Type=Fixed
+Context=MimeTypes
 
 [mimetypes/24]
 Size=24
 Type=Fixed
+Context=MimeTypes
 
 [mimetypes/24@2x]
 Size=24
 Scale=2
 Type=Fixed
+Context=MimeTypes
 
 [mimetypes/32]
 Size=32
 Type=Fixed
+Context=MimeTypes
 
 [mimetypes/32@2x]
 Size=32
 Scale=2
 Type=Fixed
+Context=MimeTypes
 
 [mimetypes/48]
 Size=48
 Type=Fixed
+Context=MimeTypes
 
 [mimetypes/48@2x]
 Size=48
 Scale=2
 Type=Fixed
+Context=MimeTypes
 
 [mimetypes/scalable]
 Size=16
 MinSize=8
 MaxSize=512
 Type=Scalable
+Context=MimeTypes
 
 [mimetypes/scalable@2x]
 Size=16
 MinSize=8
 MaxSize=512
 Type=Scalable
+Context=MimeTypes
 
 [panel/16]
 Size=16
 Type=Fixed
+Context=Applications
 
 [panel/16@2x]
 Size=16
 Scale=2
 Type=Fixed
+Context=Applications
 
 [panel/22]
 Size=22
 Type=Fixed
+Context=Applications
 
 [panel/22@2x]
 Size=22
 Scale=2
 Type=Fixed
+Context=Applications
 
 [panel/24]
 Size=24
 Type=Fixed
+Context=Applications
 
 [panel/24@2x]
 Size=24
 Scale=2
 Type=Fixed
+Context=Applications
 
 [places/16]
 Size=16
 Type=Fixed
+Context=Places
 
 [places/16@2x]
 Size=16
 Scale=2
 Type=Fixed
+Context=Places
 
 [places/16@3x]
 Size=16
 Scale=3
 Type=Fixed
+Context=Places
 
 [places/22]
 Size=22
 Type=Fixed
+Context=Places
 
 [places/22@2x]
 Size=22
 Scale=2
 Type=Fixed
+Context=Places
 
 [places/22@3x]
 Size=22
 Scale=3
 Type=Fixed
+Context=Places
 
 [places/24]
 Size=24
 Type=Fixed
+Context=Places
 
 [places/24@2x]
 Size=24
 Scale=2
 Type=Fixed
+Context=Places
 
 [places/24@3x]
 Size=24
 Scale=3
 Type=Fixed
+Context=Places
 
 [places/32]
 Size=32
 Type=Fixed
+Context=Places
 
 [places/48]
 Size=48
 Type=Fixed
+Context=Places
 
 [places/64]
 Size=64
 Type=Fixed
+Context=Places
 
 [places/96]
 Size=96
 Type=Fixed
+Context=Places
 
 [places/symbolic]
 Size=16
 MinSize=8
 MaxSize=512
 Type=Scalable
+Context=Places
 
 [scalable/places]
 Size=16
 MinSize=8
 MaxSize=512
 Type=Scalable
+Context=Applications
 
 [scalable-max-32/status]
 Size=16
 MinSize=8
 MaxSize=512
 Type=Scalable
+Context=Status
 
 [status/16]
 Size=16
 Type=Fixed
+Context=Status
 
 [status/16@2x]
 Size=16
 Scale=2
 Type=Fixed
+Context=Status
 
 [status/22]
 Size=22
 Type=Fixed
+Context=Status
 
 [status/22@2x]
 Size=22
 Scale=2
 Type=Fixed
+Context=Status
 
 [status/24]
 Size=24
 Type=Fixed
+Context=Status
 
 [status/24@2x]
 Size=24
 Scale=2
 Type=Fixed
+Context=Status
 
 [status/32]
 Size=32
 Type=Fixed
+Context=Status
 
 [status/32@2x]
 Size=32
 Scale=2
 Type=Fixed
+Context=Status
 
 [status/48]
 Size=48
 Type=Fixed
+Context=Status
 
 [status/48@2x]
 Size=48
 Scale=2
 Type=Fixed
+Context=Status
 
 [status/symbolic]
 Size=16
 MinSize=8
 MaxSize=512
 Type=Scalable
+Context=Status
 

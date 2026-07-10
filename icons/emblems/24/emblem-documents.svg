@@ -61,7 +61,7 @@
   </linearGradient>
 </defs>
  <g>
-  <circle fill="url(#carbon)" cx="12" cy="12" r="10"/>
+  <circle fill="#d4a843" cx="12" cy="12" r="10"/>
   <path fill="#ececec" d="M 7,7 17,7 17,9 7,9 Z"/>
   <path fill="#ececec" d="m 7,11 10,0 0,2 -10,0 z"/>
   <path fill="#ececec" d="m 7,15 10,0 0,2 -10,0 z"/>

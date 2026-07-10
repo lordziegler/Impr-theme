@@ -13,7 +13,7 @@
    <stop offset="100%" style="stop-color: #5b8da8; stop-opacity: 1"/>
   </linearGradient>
 </defs>
- <circle fill="url(#carbon)" cx="8" cy="8" r="7"/>
+ <circle fill="#d4a843" cx="8" cy="8" r="7"/>
  <g transform="translate(0,-1)">
   <path fill="#ececec" d="M 6.5,6 A 2.5,2.5 0 0 0 4,8.5 2.5,2.5 0 0 0 6.5,11 2.5,2.5 0 0 0 9,8.5 2.5,2.5 0 0 0 6.5,6 Z m 0,1 A 1.5,1.5 0 0 1 8,8.5 1.5,1.5 0 0 1 6.5,10 1.5,1.5 0 0 1 5,8.5 1.5,1.5 0 0 1 6.5,7 Z"/>
   <rect fill="#ececec" width="5" height="1" x="8" y="8"/>

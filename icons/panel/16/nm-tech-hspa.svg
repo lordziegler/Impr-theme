@@ -53,5 +53,5 @@
    .ColorScheme-Text { color:#d4a843; } .ColorScheme-Highlight { color:#ffd700; }
   </style>
  </defs>
- <path fill="none" stroke="currentColor" stroke-linejoin="round" class="ColorScheme-Text" d="M 13,13.5 H 15 M 15.5,11 V 16 M 12.5,11 V 16"/>
+ <path fill="none" stroke="#d4a843" stroke-linejoin="round" class="ColorScheme-Text" d="M 13,13.5 H 15 M 15.5,11 V 16 M 12.5,11 V 16"/>
 </svg>

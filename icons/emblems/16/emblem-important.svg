@@ -13,7 +13,7 @@
    <stop offset="100%" style="stop-color: #5b8da8; stop-opacity: 1"/>
   </linearGradient>
 </defs>
- <circle fill="url(#carbon)" cx="8" cy="8" r="7"/>
+ <circle fill="#d4a843" cx="8" cy="8" r="7"/>
  <circle fill="#ececec" cx="8" cy="12" r="1"/>
  <path fill="#ececec" fill-rule="evenodd" d="M 7,10 9,10 9,3 7,3 Z"/>
 </svg>

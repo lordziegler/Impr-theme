@@ -60,7 +60,7 @@
    <stop offset="1" stop-color="#6B8CCB"/>
   </linearGradient>
 </defs>
- <circle fill="url(#carbon)" cx="24" cy="24" r="20"/>
+ <circle fill="#d4a843" cx="24" cy="24" r="20"/>
  <g transform="translate(0,-1)">
   <path fill="#ececec" d="m 17,14 -5,6 11,0 0,-6 z"/>
   <path fill="#ececec" d="m 25,14 0,6 11,0 -5,-6 z"/>

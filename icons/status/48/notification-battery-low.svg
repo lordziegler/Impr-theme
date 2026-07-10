@@ -88,14 +88,14 @@
   </linearGradient>
  </defs>
  <path opacity=".2" d="m8 41v2c0 1.108 0.892 2 2 2h28c1.108 0 2-0.892 2-2v-2c0 1.108-0.892 2-2 2h-28c-1.108 0-2-0.892-2-2z"/>
- <path fill="currentColor" class="ColorScheme-Text" d="m-42-40h32c1.108 0 2 0.892 2 2v28c0 1.108-0.892 2-2 2h-32c-1.108 0-2-0.892-2-2v-28c0-1.108 0.892-2 2-2z" transform="matrix(0,-1,-1,0,0,0)"/>
- <rect fill="currentColor" class="ColorScheme-Text" width="20" height="4" x="14" y="4"/>
- <rect fill="currentColor" class="ColorScheme-Text" opacity=".2" width="26" height="8" x="11" y="32"/>
- <rect fill="url(#redcarbon)" width="26" height="8" x="11" y="31"/>
- <rect fill="currentColor" class="ColorScheme-Text" opacity=".2" width="26" height="8" x="11" y="22"/>
- <rect fill="url(#squircle)" width="26" height="8" x="11" y="21"/>
- <rect fill="currentColor" class="ColorScheme-Text" opacity=".2" width="26" height="8" x="11" y="12"/>
- <rect fill="url(#squircle)" width="26" height="8" x="11" y="11"/>
- <path fill="currentColor" class="ColorScheme-Text" opacity=".2" d="m14 4v1h20v-1h-20z"/>
- <path fill="currentColor" class="ColorScheme-Text" opacity=".1" d="m10 8c-1.108 0-2 0.892-2 2v1c0-1.108 0.892-2 2-2h28c1.108 0 2 0.892 2 2v-1c0-1.108-0.892-2-2-2h-28z"/>
+ <path fill="#d4a843" class="ColorScheme-Text" d="m-42-40h32c1.108 0 2 0.892 2 2v28c0 1.108-0.892 2-2 2h-32c-1.108 0-2-0.892-2-2v-28c0-1.108 0.892-2 2-2z" transform="matrix(0,-1,-1,0,0,0)"/>
+ <rect fill="#d4a843" class="ColorScheme-Text" width="20" height="4" x="14" y="4"/>
+ <rect fill="#d4a843" class="ColorScheme-Text" opacity=".2" width="26" height="8" x="11" y="32"/>
+ <rect fill="#d4a843" width="26" height="8" x="11" y="31"/>
+ <rect fill="#d4a843" class="ColorScheme-Text" opacity=".2" width="26" height="8" x="11" y="22"/>
+ <rect fill="#d4a843" width="26" height="8" x="11" y="21"/>
+ <rect fill="#d4a843" class="ColorScheme-Text" opacity=".2" width="26" height="8" x="11" y="12"/>
+ <rect fill="#d4a843" width="26" height="8" x="11" y="11"/>
+ <path fill="#d4a843" class="ColorScheme-Text" opacity=".2" d="m14 4v1h20v-1h-20z"/>
+ <path fill="#d4a843" class="ColorScheme-Text" opacity=".1" d="m10 8c-1.108 0-2 0.892-2 2v1c0-1.108 0.892-2 2-2h28c1.108 0 2 0.892 2 2v-1c0-1.108-0.892-2-2-2h-28z"/>
 </svg>

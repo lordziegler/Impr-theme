@@ -49,6 +49,6 @@
   </linearGradient>
  </defs>
  <g transform="translate(-329 -1003.4)">
-  <path fill="currentColor" class="ColorScheme-Text" d="m335 1007.4c-2 0-2 2-2 2v12c0 2 2 2 2 2h12s2 0 2-2v-12c0-2-2-2-2-2h-12zm0 1.9981h12v12h-12v-12zm1 10v1h10v-1h-10z"/>
+  <path fill="#d4a843" class="ColorScheme-Text" d="m335 1007.4c-2 0-2 2-2 2v12c0 2 2 2 2 2h12s2 0 2-2v-12c0-2-2-2-2-2h-12zm0 1.9981h12v12h-12v-12zm1 10v1h10v-1h-10z"/>
  </g>
 </svg>

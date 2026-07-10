@@ -48,11 +48,11 @@
    <stop offset="100%" style="stop-color: #0f83ae; stop-opacity: 1"/>
   </linearGradient>
  </defs>
-    <path fill="currentColor" class="ColorScheme-Text" d="M 8.224092 14.406629 L 0 10.499845 L 7.775908 6.406905 L 16 10.313689 L 8.224092 14.406629 Z"/>
+    <path fill="#d4a843" class="ColorScheme-Text" d="M 8.224092 14.406629 L 0 10.499845 L 7.775908 6.406905 L 16 10.313689 L 8.224092 14.406629 Z"/>
     <g opacity=".8">
-     <path fill="currentColor" class="ColorScheme-Text" d="M 8.224092 11.999862 L 0 8.093078 L 7.775908 4.000138 L 16 7.906922 L 8.224092 11.999862 Z"/>
+     <path fill="#d4a843" class="ColorScheme-Text" d="M 8.224092 11.999862 L 0 8.093078 L 7.775908 4.000138 L 16 7.906922 L 8.224092 11.999862 Z"/>
     </g>
     <g opacity=".4">
-     <path fill="currentColor" class="ColorScheme-Text" d="M 8.224092 9.593095 L 0 5.686311 L 7.775908 1.593371 L 16 5.500155 L 8.224092 9.593095 Z"/>
+     <path fill="#d4a843" class="ColorScheme-Text" d="M 8.224092 9.593095 L 0 5.686311 L 7.775908 1.593371 L 16 5.500155 L 8.224092 9.593095 Z"/>
     </g>
 </svg>

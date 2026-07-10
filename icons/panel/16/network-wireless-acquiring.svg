@@ -48,8 +48,8 @@
    <stop offset="100%" style="stop-color: #0f83ae; stop-opacity: 1"/>
   </linearGradient>
  </defs>
- <circle fill="currentColor" class="ColorScheme-Text" cx="3" cy="8" r="2"/>
- <circle fill="currentColor" class="ColorScheme-Text" cx="8" cy="8" r="2"/>
- <circle fill="currentColor" class="ColorScheme-Text" cx="13" cy="8" r="2"/>
- <path fill="currentColor" class="ColorScheme-Text" opacity="0.3" d="M 8,2 C 4.9494,2 2.0806,3.0732 0,5 H 16 C 13.919,3.0731 11.051,2 8,2 Z M 5.334,11 8,14 10.666,11 Z"/>
+ <circle fill="#d4a843" class="ColorScheme-Text" cx="3" cy="8" r="2"/>
+ <circle fill="#d4a843" class="ColorScheme-Text" cx="8" cy="8" r="2"/>
+ <circle fill="#d4a843" class="ColorScheme-Text" cx="13" cy="8" r="2"/>
+ <path fill="#d4a843" class="ColorScheme-Text" opacity="0.3" d="M 8,2 C 4.9494,2 2.0806,3.0732 0,5 H 16 C 13.919,3.0731 11.051,2 8,2 Z M 5.334,11 8,14 10.666,11 Z"/>
 </svg>
