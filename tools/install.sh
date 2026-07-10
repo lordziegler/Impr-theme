@@ -12,9 +12,11 @@
 #   tools/install.sh --help
 #
 # GTK config is COPIED (not symlinked) into ~/.config/gtk-{3,4}.0 — GTK is the
-# deliberate exception to this repo's symlink convention, because kde-gtk-config
-# writes live colour updates into those files. Everything else is symlinked back
-# to the repo so `git pull` updates the live theme.
+# deliberate exception to this repo's symlink convention, so a `git pull`
+# can't silently change live GTK settings without re-running this installer.
+# (No kde-gtk-config daemon is involved: it's deliberately not installed,
+# see kde-minimal-deps.md.) Everything else is symlinked back to the repo so
+# `git pull` updates the live theme immediately.
 set -euo pipefail
 
 # ---------------------------------------------------------------------------
@@ -28,11 +30,16 @@ THEME_NAME="Imperator"                # GTK/icon theme name
 STAMP="$(date +%Y%m%d-%H%M%S)"
 BACKUP="$HOME/imperator-theme-backup-$STAMP"
 
-# Minimal set for niri (see kde-minimal-deps.md for why plasma-integration /
-# kde-gtk-config are NOT here: on Arch/CachyOS they pull plasma-workspace in
-# full via xdg-desktop-portal-kde, ~50 packages). qt6ct is the load-bearing
-# Qt theme bridge instead; kactivitymanagerd/xsettingsd stay for KF6 + XWayland.
-PACMAN_PKGS=(kactivitymanagerd xsettingsd qt6ct
+# Minimal set for niri (see kde-minimal-deps.md for the full rationale and
+# what's deliberately excluded: kde-gtk-config, kded6, plasma-kactivitymanagerd,
+# the full plasma-desktop/plasma-workspace/kwin/plasmashell shell). Corrected
+# 2026-07-09: plasma-integration is REQUIRED, not excluded - qt6ct alone was
+# verified live to never theme KDE Frameworks 6 apps (Dolphin, Filelight)
+# outside a Plasma session, and plasma-integration's currently packaged
+# version does not pull plasma-workspace (143 KiB, KF6 libs only). qt6ct
+# stays installed too as a dormant fallback (see qt6ct/qt6ct.conf) in case
+# QT_QPA_PLATFORMTHEME is ever switched away from kde again.
+PACMAN_PKGS=(plasma-integration qt6ct xsettingsd
              breeze breeze-icons breeze-gtk)
 AUR_PKGS=(char-white)                 # primary inherited icon theme (folders)
 
@@ -287,11 +294,11 @@ checklist() {
   log "Post-install checklist"
   local ok=0 bad=0
   chk() { if eval "$2" >/dev/null 2>&1; then info "✓ $1"; ok=$((ok+1)); else warn "✗ $1"; bad=$((bad+1)); fi; }
-  chk "gtkconfig module loaded in kded6" \
-      "qdbus6 org.kde.kded6 /kded org.kde.kded6.loadedModules | grep -q gtkconfig"
+  chk "plasma-integration installed"       "pacman -Qi plasma-integration"
+  chk "KDE Qt6 platform theme plugin present" \
+      "[ -e /usr/lib/qt6/plugins/platformthemes/KDEPlasmaPlatformTheme6.so ]"
   chk "xsettingsd running"                 "pgrep -x xsettingsd"
-  chk "kactivitymanagerd active"           "systemctl --user is-active plasma-kactivitymanagerd"
-  chk "QT_QPA_PLATFORMTHEME == qt6ct"      "[ \"\${QT_QPA_PLATFORMTHEME:-}\" = qt6ct ]"
+  chk "QT_QPA_PLATFORMTHEME == kde"        "[ \"\${QT_QPA_PLATFORMTHEME:-}\" = kde ]"
   chk "Imperator icon theme resolvable"    "[ -e \"$DATA/icons/$THEME_NAME/index.theme\" ]"
   chk "kdeglobals ColorScheme == $SCHEME_NAME" \
       "grep -q '^ColorScheme=$SCHEME_NAME' \"$CONFIG/kdeglobals\""
