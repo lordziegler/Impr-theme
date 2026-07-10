@@ -61,7 +61,8 @@ for fn in os.listdir(os.path.join(src, 'places', '16')):
         continue
     stem = fn[:-4]
     if not (stem.startswith('folder-') or stem.startswith('folder_')
-            or stem.startswith('user-') or stem in ('folder',)):
+            or stem.startswith('user-')
+            or stem in ('folder', 'inode-directory')):
         continue
     if stem in COLOR_TAG_EXCLUDE:
         continue
