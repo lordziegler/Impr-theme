@@ -11,13 +11,23 @@
 # real Niri + Dolphin/Filelight session with kdeglobals correctly set to
 # ImperatorDark: this dynamic tinting does not happen without
 # plasma-integration providing the KIconEngine, which this minimal setup
-# deliberately does not install. So folder.svg/inode-directory.svg are
+# deliberately does not install. So every semantic folder/user-* icon is
 # recolored the exact same static way as every other category below -
 # baking the amber value directly into each SVG's own <style> block, which
-# works in any renderer, no daemon required. The rest of places/ (91 hand-
-# made non-folder icons: user-home, user-trash, bookmarks, network-*,
-# insync) is untouched, and no other places/ files are copied from
-# char-white - only folder.svg and inode-directory.svg, by exact name.
+# works in any renderer, no daemon required.
+#
+# The places/ set is derived dynamically from char-white's full folder-*/
+# user-*  name list rather than a hand-picked handful: KDE assigns
+# heuristic icon names per folder (e.g. folder-script for ~/Projects, via
+# ~/.local/share/user-places.xbel bookmark:icon overrides), and any name
+# missing from Imperator silently falls back through Inherits= to char-
+# white's unrecolored original, which is exactly the "some folders are
+# amber, some are grey-blue" inconsistency this theme exists to avoid.
+# Literal color-tag folders (folder-red, folder-blue, ...) are excluded on
+# purpose: those are Dolphin's manual per-folder color-tagging feature and
+# must keep their real color, not turn into indistinguishable amber.
+# The rest (places/ hand-made icons: user-trash, bookmarks, network-*,
+# insync) is untouched - none of their names collide with the derived set.
 set -euo pipefail
 SRC=/usr/share/icons/char-white
 DST="$(cd "$(dirname "$0")/.." && pwd)/icons"
@@ -28,50 +38,66 @@ for c in "${CATS[@]}"; do
   cp -a "$SRC/$c" "$DST/$c"
 done
 
-# places/: only the generic folder/directory icon plus the standard XDG
-# special-folder names, copied and recolored in place (never overwriting
-# the hand-made places/ icons, since none of these names collide with
-# them). `-f` on the char-white source path follows symlinks (e.g.
-# folder-downloads.svg -> folder-download.svg), so the recolored copy is
-# always a real file, never a dangling/symlinked one.
-PLACES_NAMES=(
-  folder.svg inode-directory.svg
-  folder-documents.svg folder-download.svg folder-downloads.svg
-  folder-music.svg folder-pictures.svg folder-videos.svg folder-video.svg
-  folder-publicshare.svg folder-templates.svg folder-public.svg
-  user-home.svg user-desktop.svg
-)
-for size in 16 16@2x 22 22@2x 24 24@2x 32 48; do
-  for name in "${PLACES_NAMES[@]}"; do
-    s="$SRC/places/$size/$name"
-    [ -f "$s" ] || continue
-    mkdir -p "$DST/places/$size"
-    cp "$s" "$DST/places/$size/$name"
-  done
-done
-mkdir -p "$DST/scalable/places"
-for name in "${PLACES_NAMES[@]}"; do
-  s="$SRC/places/scalable/$name"
-  [ -f "$s" ] && cp "$s" "$DST/scalable/places/$name"
-done
-
-# Recolor regular .svg files only (symlinks resolve to recolored targets).
-# The derived categories are walked in full; places/ is walked too but only
-# the folder.svg/inode-directory.svg files just copied above ever match
-# (the hand-made places/ icons use literal hex fills already, not
-# ColorScheme-Text/currentColor, so this substitution is a no-op on them).
-python3 - "$DST" <<'PYEOF'
+# places/ + scalable/places/: derive the semantic folder-*/user-* name set
+# from char-white itself, copy every size (dereferencing symlinks so the
+# copy is always a real, independently recolorable file), then recolor.
+python3 - "$SRC" "$DST" <<'PYEOF'
 import os, re, sys
-root = sys.argv[1]
-cats = ['actions','apps','devices','emblems','mimetypes','panel','status',
-        'scalable-max-32']
-places_only = {
-    'folder.svg', 'inode-directory.svg',
-    'folder-documents.svg', 'folder-download.svg', 'folder-downloads.svg',
-    'folder-music.svg', 'folder-pictures.svg', 'folder-videos.svg',
-    'folder-video.svg', 'folder-publicshare.svg', 'folder-templates.svg',
-    'folder-public.svg', 'user-home.svg', 'user-desktop.svg',
+
+src, dst = sys.argv[1], sys.argv[2]
+
+COLOR_TAG_EXCLUDE = {
+    'folder-red', 'folder-orange', 'folder-yellow', 'folder-green',
+    'folder-teal', 'folder-cyan', 'folder-blue', 'folder-bluegrey',
+    'folder-indigo', 'folder-violet', 'folder-magenta', 'folder-pink',
+    'folder-brown', 'folder-grey', 'folder-gray', 'folder-black',
+    'folder-white', 'folder-vermillion', 'folder-aubergine',
+    'folder-bordeaux',
 }
+
+names = set()
+for fn in os.listdir(os.path.join(src, 'places', '16')):
+    if not fn.endswith('.svg'):
+        continue
+    stem = fn[:-4]
+    if not (stem.startswith('folder-') or stem.startswith('folder_')
+            or stem.startswith('user-') or stem in ('folder',)):
+        continue
+    if stem in COLOR_TAG_EXCLUDE:
+        continue
+    names.add(fn)
+
+sizes = ['16', '16@2x', '22', '22@2x', '24', '24@2x', '32', '48', '64', '96']
+for size in sizes:
+    sdir = os.path.join(src, 'places', size)
+    if not os.path.isdir(sdir):
+        continue
+    ddir = os.path.join(dst, 'places', size)
+    os.makedirs(ddir, exist_ok=True)
+    for name in names:
+        sp = os.path.join(sdir, name)
+        if os.path.isfile(sp):
+            data = open(sp, 'rb').read()
+            open(os.path.join(ddir, name), 'wb').write(data)
+
+sdir = os.path.join(src, 'places', 'scalable')
+ddir = os.path.join(dst, 'scalable', 'places')
+os.makedirs(ddir, exist_ok=True)
+for name in names:
+    sp = os.path.join(sdir, name)
+    if os.path.isfile(sp):
+        data = open(sp, 'rb').read()
+        open(os.path.join(ddir, name), 'wb').write(data)
+
+print(f'places: derived {len(names)} semantic folder/user names')
+
+# Recolor regular .svg files only (symlinks already resolved to real files
+# above). The derived categories are walked in full; places/ and
+# scalable/places/ are walked too but only the names just copied above
+# ever match (the hand-made places/ icons use literal hex fills already,
+# not ColorScheme-Text/currentColor, so this substitution is a no-op).
+cats = ['actions', 'apps', 'devices', 'emblems', 'mimetypes', 'panel',
+        'status', 'scalable-max-32']
 subs = [
     (re.compile(r'(\.ColorScheme-Text\s*\{\s*color:\s*)[^;}]+', re.I), r'\g<1>#d4a843'),
     (re.compile(r'(\.ColorScheme-Highlight\s*\{\s*color:\s*)[^;}]+', re.I), r'\g<1>#ffd700'),
@@ -86,13 +112,15 @@ subs = [
 ]
 targets = []
 for cat in cats:
-    for dirpath, _, files in os.walk(os.path.join(root, cat)):
+    for dirpath, _, files in os.walk(os.path.join(dst, cat)):
         for name in files:
             targets.append(os.path.join(dirpath, name))
-for dirpath, _, files in os.walk(os.path.join(root, 'places')):
-    for name in files:
-        if name in places_only:
-            targets.append(os.path.join(dirpath, name))
+for placesdir in (os.path.join(dst, 'places'), os.path.join(dst, 'scalable', 'places')):
+    for dirpath, _, files in os.walk(placesdir):
+        for name in files:
+            if name in names:
+                targets.append(os.path.join(dirpath, name))
+
 n = 0
 for p in targets:
     if not p.endswith('.svg') or os.path.islink(p) or not os.path.isfile(p):

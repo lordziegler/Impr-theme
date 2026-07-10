@@ -16,8 +16,8 @@
     <stop offset="1" style="stop-color: #ea00d9; stop-opacity: 1"/>
   </linearGradient>
   <linearGradient id="fitdance" x1="0%" x2="0%" y1="0%" y2="100%">
-   <stop offset="0%" style="stop-color: #1AD6AB; stop-opacity: 1"/>
-   <stop offset="100%" style="stop-color: #329DB6; stop-opacity: 1"/>
+   <stop offset="0%" style="stop-color: #c8960c; stop-opacity: 1"/>
+   <stop offset="100%" style="stop-color: #5b8da8; stop-opacity: 1"/>
   </linearGradient>
   <linearGradient id="oomox" x1="0%" x2="0%" y1="0%" y2="100%">
    <stop offset="0%" style="stop-color: #efefe7; stop-opacity: 1"/>
@@ -29,7 +29,7 @@
   </linearGradient>
   <linearGradient id="sunrise" x1="0%" x2="0%" y1="0%" y2="100%">
    <stop offset="0%" style="stop-color: #FF8501; stop-opacity: 1"/>
-   <stop offset="100%" style="stop-color: #FFCB01; stop-opacity: 1"/>
+   <stop offset="100%" style="stop-color: #c8960c; stop-opacity: 1"/>
   </linearGradient>
   <linearGradient id="telinkrin" x1="0%" x2="0%" y1="0%" y2="100%">
    <stop offset="0%" style="stop-color: #b2ced6; stop-opacity: 1"/>
