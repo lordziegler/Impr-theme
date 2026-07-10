@@ -35,6 +35,7 @@ en segundo plano sincronizando nada en vivo:
 | `char-white` (AUR) | Icon theme base heredado (`Inherits=`) | Provee todo lo que Imperator no recolorea a mano, incluyendo los iconos de carpeta |
 | `breeze-icons` | Fallback secundario de iconos (`Inherits=...,breeze-dark,hicolor`) | — |
 | `breeze-cursors` (o el paquete de cursor elegido) | Cursor del sistema | Configurado en `xsettingsd.conf`/`settings.ini`, no relacionado con el theming de widgets |
+| `breeze` | QStyle de Qt6 (`qt6ct.conf` → `style=breeze`) | Añadido el 2026-07-09: las apps KDE Frameworks 6 (Dolphin, Filelight...) aplican su paleta vía `KColorSchemeManager`, que solo pinta correctamente con un QStyle que sepa leer `kdeglobals` de forma nativa. El hack anterior (`style=Fusion` + paleta custom de `qt6ct` + `imperator.qss`) dejaba toda la ventana en blanco/claro pese a que `kdeglobals` y el entorno estaban correctos — verificado en vivo. **No** es `plasma-integration`: solo el plugin de estilo, sin `plasma-workspace` ni daemons. |
 | `gnome-keyring` | Backend de secretos del portal | — |
 
 ## Explícitamente NO necesario (y no instalado en este sistema)
@@ -46,7 +47,7 @@ en segundo plano sincronizando nada en vivo:
 | `plasma-kactivitymanagerd` | Servicio de actividades de Plasma Shell; sin Plasma Shell corriendo, no cumple ninguna función |
 | `xdg-desktop-portal-kde` | Backend de portal KDE; el backend activo es `xdg-desktop-portal-gtk` |
 | `plasma-desktop`, `plasma-workspace`, `kwin`, `plasmashell`, `systemsettings` | Desktop shell completo — Niri reemplaza toda esta capa |
-| Kvantum | Sin motor de estilo Qt adicional: `qt6ct` con `style=Fusion` + QSS propio ya cubre la geometría de "cero esquinas redondeadas" sin una pieza móvil más |
+| Kvantum | Sin motor de estilo Qt adicional: `breeze` (ver tabla de imprescindibles) ya cubre el theming nativo de KF6 sin una pieza móvil más |
 | `qt5ct` | Sin apps Qt5 activas identificadas en este sistema; `Trolltech.conf` queda como fallback de costo cero para el puñado de apps legacy que puedan leerlo directamente |
 
 ## Checklist de verificación (sin daemons que consultar)
